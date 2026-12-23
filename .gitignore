@@ -1,46 +1,27 @@
-# Node.js dependencies
-**/node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Dependencies
+node_modules/
 
-# TypeScript build outputs
+# Build outputs and generated files
 dist/
+.generated/
+coverage/
 *.tsbuildinfo
 
 # Logs
-logs/
 *.log
-yarn-debug.log*
-yarn-error.log*
 
-# OS generated files
+# OS and editor files
 .DS_Store
 Thumbs.db
+.idea/
+*.swp
+*.swo
 
 # Environment variables
 .env
 .env.local
 .env.*.local
 
-# IDE and editor files
-.idea/
-*.swp
-*.swo
-*.bak
-*.tmp
-
-# Git files
-*.orig
-
-# Playwright
-**/test-results/
-**/playwright-report/
-**/blob-report/
-**/playwright/.cache/
-
-**/tests/artifacts/
-
-**/.turbo/
-**/.rollup.cache/
-**/.cache/
+# Caches
+.cache/
+.eslintcache

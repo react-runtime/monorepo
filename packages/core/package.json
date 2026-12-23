@@ -1,0 +1,137 @@
+{
+  "name": "@react-runtime/core",
+  "version": "0.0.0-semantically-released",
+  "description": "Dependency injection for React on Effect: services declared per component, module and root, built in a scope tree of the app's runtime, with effect-atom integration, testing helpers and a Vite plugin.",
+  "keywords": [
+    "react",
+    "effect",
+    "effect-ts",
+    "dependency-injection",
+    "di",
+    "services",
+    "runtime",
+    "effect-atom"
+  ],
+  "license": "MIT",
+  "author": "Don Verduyn (https://donverduyn.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/react-runtime/monorepo.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/react-runtime/monorepo/issues"
+  },
+  "homepage": "https://github.com/react-runtime/monorepo/tree/master/packages/core#readme",
+  "type": "module",
+  "exports": {
+    ".": {
+      "react-runtime-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "react-runtime-source": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./atom": {
+      "react-runtime-source": "./src/atom.ts",
+      "types": "./dist/atom.d.ts",
+      "default": "./dist/atom.js"
+    },
+    "./vite": {
+      "react-runtime-source": "./src/vite.ts",
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "imports": {
+    "#/modules/*": {
+      "react-runtime-source": "./src/modules/*/index.ts",
+      "types": "./dist/modules/*/index.d.ts",
+      "default": "./dist/modules/*/index.js"
+    },
+    "#/*": {
+      "react-runtime-source": "./src/*.ts",
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "#generated/*": "./.generated/*.d.ts"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    ".generated",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/test"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm run clean && pnpm run generate && tsc -b && tsc -p tsconfig.build.json --noCheck",
+    "prepack": "pnpm run build",
+    "typecheck": "pnpm run generate && tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "@effect/atom-react": "^4.1.5",
+    "effect": "^4.1.5",
+    "react": "^19.3.1",
+    "vite": "^8.4.1"
+  },
+  "peerDependenciesMeta": {
+    "@effect/atom-react": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@effect/atom-react": "4.1.5",
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "effect": "4.1.5",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jiti": "^2.7.0",
+    "jsdom": "31.0.1",
+    "mobx": "^7.1.7",
+    "mobx-react-lite": "^5.1.3",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "redux": "^5.0.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.1"
+  },
+  "dependencies": {
+    "magic-string": "^1.4.5"
+  }
+}

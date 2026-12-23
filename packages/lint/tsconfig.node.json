@@ -1,0 +1,8 @@
+{
+  // The configs, which Node runs.
+  "extends": "../../tsconfig.base.node.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  },
+  "include": ["vitest.config.ts", "eslint.config.ts"]
+}
