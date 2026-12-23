@@ -1,10 +1,10 @@
-name: Node.js CI
+name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
+    branches: [master]
 
 jobs:
   build:
@@ -12,86 +12,67 @@ jobs:
     permissions:
       contents: write
       deployments: write
+      # npm trusted publishing: npm takes GitHub's OIDC token instead of an npm token, and adds
+      # provenance (each release built here, from its commit).
+      id-token: write
 
     steps:
-    - uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
-    - run: git fetch --depth=1 origin +refs/tags/*:refs/tags/*
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --depth=1 origin +refs/tags/*:refs/tags/*
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '22'
-        cache: 'yarn'
-        registry-url: 'https://registry.npmjs.org'
-        always-auth: true
-      env:
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - uses: pnpm/action-setup@v4
 
-    - name: Cache node_modules
-      id: cache-node-modules
-      uses: actions/cache@v4
-      with:
-        path: |
-          **/node_modules
-        key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-node-modules-
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "pnpm"
 
-    - name: Cache ESLint dependencies
-      uses: actions/cache@v4
-      with: 
-        path: ./packages/react-runtime/.cache/eslint
-        key: ${{ runner.os }}-eslint-${{ hashFiles('yarn.lock') }}-${{ hashFiles('**/.eslintrc.cjs') }}
-        restore-keys: |
-          ${{ runner.os }}-eslint-
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-    - name: Cache Playwright browsers
-      id: cache-playwright
-      uses: actions/cache@v4
-      with:
-        path: ~/.cache/ms-playwright
-        key: ${{ runner.os }}-playwright-${{ hashFiles('**/yarn.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-playwright-
+      - name: Typecheck
+        run: pnpm typecheck
 
-    - name: Install dependencies
-      if: steps.cache-node-modules.outputs.cache-hit != 'true'
-      run: yarn install --frozen-lockfile
+      - name: Lint
+        env:
+          # typescript-eslint's type-aware rules over the whole package need more than Node's default heap.
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: pnpm lint
 
-    - name: Install Playwright browsers
-      if: steps.cache-playwright.outputs.cache-hit != 'true'
-      run: yarn playwright:install
+      - name: Test
+        run: pnpm test
 
-    - name: Lint
-      run: yarn lint
+      - name: Build
+        run: pnpm build
 
-    - name: Test
-      run: yarn test
+      # Each package releases on its own (semantic-release-monorepo: only the commits that touch
+      # it count), tagged core-v* and lint-v*.
+      - name: Dry Run Semantic Release & Pack
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pkg in core lint; do
+            cd "$GITHUB_WORKSPACE/packages/$pkg"
+            VERSION=$(pnpm exec semantic-release --dry-run | grep "The next release version is" | awk '{print $NF}')
+            [ -n "$VERSION" ] || continue
+            rm -rf /tmp/releases/$pkg
+            mkdir -p /tmp/releases/$pkg
+            npm pack --pack-destination /tmp/releases/$pkg
+            cd /tmp/releases/$pkg
+            mv *.tgz $pkg-v$VERSION.tgz
+            tar -xzf $pkg-v$VERSION.tgz
+            zip -r $pkg-v$VERSION.zip package
+            rm -rf package
+          done
 
-    - name: Build
-      run: yarn build
-
-    - name: Dry Run Semantic Release & Pack
-      env:
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        VERSION=$(npx semantic-release --dry-run | grep "The next release version is" | awk '{print $NF}')
-        rm -rf /tmp/releases/react-runtime
-        mkdir -p /tmp/releases/react-runtime
-        cd ./packages/react-runtime
-        npm pack --pack-destination /tmp/releases/react-runtime
-        cd /tmp/releases/react-runtime
-        mv *.tgz react-runtime-v$VERSION.tgz
-        tar -xzf react-runtime-v$VERSION.tgz
-        zip -r react-runtime-v$VERSION.zip package
-        rm -rf package
-
-    - name: Release with semantic-release
-      if: github.event_name == 'push'
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      run: npx semantic-release
+      - name: Release with semantic-release
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pkg in core lint; do
+            (cd packages/$pkg && pnpm exec semantic-release)
+          done

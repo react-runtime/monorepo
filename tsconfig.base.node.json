@@ -1,0 +1,14 @@
+{
+  // Code Node runs as it is written (its types stripped), so relative imports name their .ts files.
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025", "ESNext.Error"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"]
+  }
+}

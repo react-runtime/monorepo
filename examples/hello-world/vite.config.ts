@@ -1,19 +1,11 @@
-import path from 'node:path';
-import react from '@vitejs/plugin-react';
-import { defineConfig, type PluginOption } from 'vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
+import { serviceKeys } from "@react-runtime/core/vite"
+import react from "@vitejs/plugin-react"
+import { defaultClientConditions, defineConfig } from "vite"
 
-// https://vite.dev/config/
 export default defineConfig({
-  root: path.resolve(__dirname, './../../examples/hello-world'),
-  server: { host: true },
-  plugins: [
-    react(),
-    tsconfigPaths({
-      projects: [
-        './tsconfig.json',
-        './../../packages/react-runtime/tsconfig.json',
-      ],
-    }) as PluginOption,
-  ],
-});
+  // Each service class's key written from its name and module (serviceKeys).
+  plugins: [serviceKeys(), react()],
+  // In this workspace, @react-runtime/core resolves to its sources; an app installing it
+  // from npm needs no conditions.
+  resolve: { conditions: ["react-runtime-source", ...defaultClientConditions] },
+})
