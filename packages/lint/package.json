@@ -1,0 +1,108 @@
+{
+  "name": "@react-runtime/lint",
+  "version": "0.0.0-semantically-released",
+  "description": "The rules for @react-runtime/core compositions on TypeScript 7: a command line, an API, and an opt-in ESLint plugin.",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "typescript",
+    "lint",
+    "react",
+    "effect",
+    "react-runtime"
+  ],
+  "license": "MIT",
+  "author": "Don Verduyn (https://donverduyn.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/react-runtime/monorepo.git",
+    "directory": "packages/lint"
+  },
+  "bugs": {
+    "url": "https://github.com/react-runtime/monorepo/issues"
+  },
+  "homepage": "https://github.com/react-runtime/monorepo/tree/master/packages/lint#readme",
+  "type": "module",
+  "exports": {
+    ".": {
+      "react-runtime-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./eslint": {
+      "react-runtime-source": "./src/eslint.ts",
+      "types": "./dist/eslint.d.ts",
+      "default": "./dist/eslint.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "react-runtime-lint": "./dist/bin/react-runtime-lint.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "imports": {
+    "#/test/*": "./src/test/*.ts"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/test"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm run clean && tsc -b && tsc -p tsconfig.build.json --noCheck",
+    "prepack": "pnpm run build",
+    "typecheck": "tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "@typescript-eslint/utils": "^8.74.0",
+    "@typescript/native": "npm:typescript@~7.1.2",
+    "effect": "^4.1.5",
+    "eslint": "^9.0.0 || ^10.0.0",
+    "typescript": "~6.0.3"
+  },
+  "peerDependenciesMeta": {
+    "@typescript-eslint/utils": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@react-runtime/core": "workspace:*",
+    "@effect/atom-react": "4.1.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.0",
+    "@typescript-eslint/utils": "^8.76.0",
+    "@typescript/native": "npm:typescript@~7.1.2",
+    "effect": "4.1.5",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "5.1.1"
+  }
+}

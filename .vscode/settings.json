@@ -10,9 +10,6 @@
   "editor.detectIndentation": false,
   "editor.wordWrap": "wordWrapColumn",
   "editor.wordWrapColumn": 80,
-  "playwright.env": {
-    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
-  },
   // "editor.inlayHints.enabled": "on",
   "editor.inlayHints.maximumLength": 240,
   "orta.vscode-twoslash-queries.maxLength": 240,
@@ -35,7 +32,7 @@
     "**/test-results/": true,
     "**/.turbo/": true,
     "**/.rollup.cache/": true,
-    "**/.cache/": true,
+    "**/.cache/": true
     // "**/node_modules": true
   }
 }

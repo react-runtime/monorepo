@@ -1,0 +1,17 @@
+{
+  // The published package: src/ as ES modules in dist/, with declarations, each import's
+  // `.ts`/`.tsx` written as `.js` so a browser or Node loads dist/ as it is. The tests are left out.
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    "noEmit": false,
+    // A whole build every time: incremental, an unchanged tree would write nothing into a dist/
+    // deleted since (the base config's incremental is for the type checks).
+    "incremental": false,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  // Everything type-checked, nothing written (`tsc -b`): the rules, their tests and the configs.
+  // tsconfig.build.json writes the sources into dist/.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.src.json" },
+    { "path": "./tsconfig.test.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

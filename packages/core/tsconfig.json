@@ -1,0 +1,12 @@
+{
+  // Everything type-checked, nothing written (`tsc -b`), by where it runs: the sources, which a
+  // browser runs (tsconfig.src.json), their tests, which Vitest runs in Node over jsdom
+  // (tsconfig.test.json), and what Node runs itself, the configs (tsconfig.node.json).
+  // tsconfig.build.json writes the sources into dist/.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.src.json" },
+    { "path": "./tsconfig.test.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

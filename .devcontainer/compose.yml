@@ -3,7 +3,7 @@ services:
     image: "mcr.microsoft.com/devcontainers/base:bullseye"
     command: /bin/sh -c "while sleep 1000; do :; done"
     user: vscode
-    ports: 
+    ports:
       - 51204:51204
       - 63315:63315
     volumes:

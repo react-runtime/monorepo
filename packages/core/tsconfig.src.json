@@ -1,0 +1,13 @@
+{
+  // The package's sources, as a browser runs them. Their tests are tsconfig.test.json's.
+  "extends": "../../tsconfig.base.browser.json",
+  "compilerOptions": {
+    // Its own `#/` imports (package.json) resolve to src/ under the `react-runtime-source`
+    // condition; the published dist/ resolves them to dist/.
+    "customConditions": ["react-runtime-source"],
+    "jsx": "react-jsx",
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.src.tsbuildinfo"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test"]
+}
