@@ -34,3 +34,15 @@ export const relativeTo = (folder: string, file: string): string => {
   const path = file.replaceAll("\\", "/")
   return path.startsWith(base) ? path.slice(base.length) : path
 }
+
+/**
+ * The program's file names by TypeScript's own paths for them, which a declaration's handle
+ * gives: lowercased where the file system ignores case (macOS, Windows), so not to be compared
+ * with a folder, a glob or a module's name as they are. A path of no file of the program is left
+ * as it is.
+ */
+export const fileNamesByPath = (names: ReadonlyArray<string>): ((path: string) => string) => {
+  const exact = new Set(names)
+  const folded = new Map(names.map((name): readonly [string, string] => [name.toLowerCase(), name]))
+  return (path) => (exact.has(path) ? path : (folded.get(path.toLowerCase()) ?? path))
+}

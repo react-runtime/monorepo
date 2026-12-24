@@ -46,6 +46,7 @@ import {
   type Symbol as TsSymbol,
 } from "@typescript/native/async"
 import { MutableHashMap, MutableRef, Option } from "effect"
+import { fileNamesByPath } from "./finding.ts"
 
 /** The files' syntax trees, by file name, kept by the host across snapshots. */
 export type Trees = MutableHashMap.MutableHashMap<string, SourceFile>
@@ -193,6 +194,8 @@ export interface DrawnTree {
   readonly checker: Checker
   /** The program's own files. */
   readonly files: ReadonlyArray<SourceFile>
+  /** The file name a declaration's handle's `path` stands for, its case as on disk. */
+  readonly fileNameOf: (path: string) => string
   /** The symbol `node` names, through an import's alias. */
   readonly symbolOf: (node: Node) => Promise<TsSymbol | undefined>
   /**
@@ -595,6 +598,7 @@ export const drawnTree = async (
   return {
     checker,
     files,
+    fileNameOf: fileNamesByPath(all),
     symbolOf,
     symbolsOf,
     localSymbolOf,
