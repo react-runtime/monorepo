@@ -33,7 +33,7 @@ class Ledger extends Service<Ledger>()(
 const collect = async (times: number): Promise<void> => {
   if (times === 0) return
   setFlagsFromString("--expose-gc")
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the gc function --expose-gc defines on a new context's global
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the gc function --expose-gc defines on a new context's global
   const gc = runInNewContext("gc") as () => void
   gc()
   await new Promise<void>((resolve) => {

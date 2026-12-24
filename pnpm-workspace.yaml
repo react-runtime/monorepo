@@ -1,3 +1,4 @@
+# The repository's Node projects as one pnpm workspace, one lockfile (pnpm-lock.yaml).
 packages:
   - packages/*
   - examples/*
@@ -5,3 +6,34 @@ packages:
 # VitePress builds on Vite 5, which runs esbuild's install script.
 allowBuilds:
   esbuild: true
+
+# pnpm 11 refuses a package published within the last day (minimumReleaseAge, its default), the
+# lockfile's own included: Oxlint 1.99.0 (the lint's), its platform bindings and @oxlint/migrate
+# are let through.
+minimumReleaseAgeExclude:
+  - "@oxlint/binding-android-arm-eabi@1.99.0"
+  - "@oxlint/binding-android-arm64@1.99.0"
+  - "@oxlint/binding-darwin-arm64@1.99.0"
+  - "@oxlint/binding-darwin-x64@1.99.0"
+  - "@oxlint/binding-freebsd-x64@1.99.0"
+  - "@oxlint/binding-linux-arm-gnueabihf@1.99.0"
+  - "@oxlint/binding-linux-arm-musleabihf@1.99.0"
+  - "@oxlint/binding-linux-arm64-gnu@1.99.0"
+  - "@oxlint/binding-linux-arm64-musl@1.99.0"
+  - "@oxlint/binding-linux-ppc64-gnu@1.99.0"
+  - "@oxlint/binding-linux-riscv64-gnu@1.99.0"
+  - "@oxlint/binding-linux-riscv64-musl@1.99.0"
+  - "@oxlint/binding-linux-s390x-gnu@1.99.0"
+  - "@oxlint/binding-linux-x64-gnu@1.99.0"
+  - "@oxlint/binding-linux-x64-musl@1.99.0"
+  - "@oxlint/binding-openharmony-arm64@1.99.0"
+  - "@oxlint/binding-win32-arm64-msvc@1.99.0"
+  - "@oxlint/binding-win32-ia32-msvc@1.99.0"
+  - "@oxlint/binding-win32-x64-msvc@1.99.0"
+  - oxlint@1.99.0
+  - "@oxlint/migrate@1.99.0"
+
+# typescript-eslint's TypeScript 7 (tsgo) backend, patched to take a caller's API transport
+# (@react-runtime/common-eslint-config's PROJECT_SERVICE).
+patchedDependencies:
+  "@typescript-eslint/typescript-estree@8.76.0": patches/@typescript-eslint__typescript-estree@8.76.0.patch

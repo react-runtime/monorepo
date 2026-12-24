@@ -429,7 +429,7 @@ class ReadsSharedOverTransport extends Service<ReadsSharedOverTransport>()(
 
 /** SharedOverBound's hook, its composition refused by type (below). */
 const sharedOverBoundHook = (): { readonly via: Atom.Atom<string> } => {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the composition the types refuse, read to pin the run time's refusal
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the composition the types refuse, read to pin the run time's refusal
   const hooked = SharedOverBound as unknown as {
     readonly useService: (service: typeof ReadsSharedOverTransport) => {
       readonly via: Atom.Atom<string>
@@ -528,7 +528,7 @@ describe("an abstract service", () => {
   it("shared, declared bare, is refused at run time, saying to bind it", () => {
     expect(() =>
       // A caller the types do not reach.
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an abstract service handed over as a concrete one
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an abstract service handed over as a concrete one
       withRootProviders(Clock as unknown as typeof SystemClock),
     ).toThrow(
       /Clock has no layer of its own \(an abstract service, or a plain tag\): bind it to a concrete class in withRootProviders' configure, configure\(\S+Clock, \{ service: Concrete \}\)/u,
@@ -601,7 +601,7 @@ describe("an abstract service", () => {
   it("declared bare is refused at run time, saying to bind it", () => {
     expect(() =>
       // A caller the types do not reach.
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an abstract service handed over as a concrete one
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an abstract service handed over as a concrete one
       withComponentProviders(Transport as unknown as typeof HttpTransport),
     ).toThrow(
       /Transport has no layer of its own \(an abstract service, or a plain tag\): bind it to a concrete class in withComponentProviders' configure, configure\(\S+Transport, \{ service: Concrete \}\)/u,

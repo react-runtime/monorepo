@@ -1,0 +1,217 @@
+{
+  "src/bin/cli.test.ts": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 2
+    },
+    "regexp/no-super-linear-backtracking": {
+      "count": 1
+    },
+    "unicorn/no-unnecessary-array-flat-map": {
+      "count": 1
+    },
+    "unicorn/prefer-options-parameter": {
+      "count": 2
+    },
+    "workspace/no-foreign-mutation": {
+      "count": 1
+    }
+  },
+  "src/bin/react-runtime-lint.ts": {
+    "functional/no-loop-statements": {
+      "count": 1
+    },
+    "n/hashbang": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 4
+    }
+  },
+  "src/eslint/bridge.test.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/eslint/bridge.ts": {
+    "functional/no-let": {
+      "count": 2
+    },
+    "functional/no-loop-statements": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 2
+    },
+    "unicorn/require-array-sort-compare": {
+      "count": 1
+    },
+    "workspace/no-foreign-mutation": {
+      "count": 2
+    },
+    "workspace/no-module-state": {
+      "count": 1
+    }
+  },
+  "src/eslint/protocol.ts": {
+    "regexp/sort-character-class-elements": {
+      "count": 1
+    },
+    "unicorn/prefer-combined-guards": {
+      "count": 1
+    },
+    "unicorn/prefer-simple-condition-first": {
+      "count": 5
+    },
+    "unicorn/prefer-single-object-destructuring": {
+      "count": 1
+    }
+  },
+  "src/eslint/rules/plugin.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/eslint/rules/serviceName.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/eslint/stamps.ts": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "functional/no-loop-statements": {
+      "count": 2
+    },
+    "regexp/sort-alternatives": {
+      "count": 1
+    },
+    "unicorn/prefer-split-limit": {
+      "count": 1
+    }
+  },
+  "src/eslint/worker.ts": {
+    "functional/no-let": {
+      "count": 6
+    },
+    "functional/no-loop-statements": {
+      "count": 4
+    },
+    "no-restricted-imports": {
+      "count": 4
+    },
+    "unicorn/prefer-await": {
+      "count": 2
+    },
+    "unicorn/prefer-then-catch": {
+      "count": 1
+    },
+    "workspace/no-foreign-mutation": {
+      "count": 10
+    },
+    "workspace/no-module-state": {
+      "count": 4
+    }
+  },
+  "src/host/analyze.ts": {
+    "functional/no-loop-statements": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 2
+    },
+    "unicorn/no-unreadable-for-of-expression": {
+      "count": 1
+    }
+  },
+  "src/host/backend.test.ts": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "unicorn/no-return-array-push": {
+      "count": 3
+    },
+    "workspace/no-foreign-mutation": {
+      "count": 1
+    },
+    "workspace/no-module-state": {
+      "count": 1
+    }
+  },
+  "src/host/backend.ts": {
+    "functional/no-let": {
+      "count": 2
+    },
+    "unicorn/prefer-await": {
+      "count": 2
+    }
+  },
+  "src/host/directives.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/host/judging.ts": {
+    "functional/no-loop-statements": {
+      "count": 3
+    },
+    "no-restricted-imports": {
+      "count": 4
+    }
+  },
+  "src/host/off.ts": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "src/host/suppressions.ts": {
+    "import-x/order": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/rules/packageOptions.ts": {
+    "unicorn/no-unnecessary-array-flat-map": {
+      "count": 1
+    }
+  },
+  "src/rules/providedAbove.ts": {
+    "@typescript-eslint/no-shadow": {
+      "count": 1
+    },
+    "functional/no-let": {
+      "count": 1
+    },
+    "functional/no-loop-statements": {
+      "count": 2
+    }
+  },
+  "src/test/languageServer.ts": {
+    "@typescript-eslint/prefer-destructuring": {
+      "count": 1
+    },
+    "functional/no-let": {
+      "count": 2
+    },
+    "functional/no-loop-statements": {
+      "count": 1
+    },
+    "n/prefer-process-get-builtin-module": {
+      "count": 1
+    },
+    "n/require-child-process-timeout": {
+      "count": 1
+    },
+    "regexp/letter-case": {
+      "count": 2
+    },
+    "regexp/prefer-named-capture-group": {
+      "count": 1
+    }
+  }
+}

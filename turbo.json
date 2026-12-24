@@ -1,0 +1,27 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": [".prettierrc.json"],
+  "globalPassThroughEnv": ["CI", "GENTLE_ACTIVE", "VITEST_MAX_WORKERS", "NODE_OPTIONS"],
+  "tasks": {
+    "generate": {
+      "outputs": [".generated/**"]
+    },
+    "check": {
+      "dependsOn": ["^check"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck", "generate"]
+    },
+    "lint": {
+      "dependsOn": ["generate"]
+    },
+    "test": {
+      "dependsOn": ["^check", "generate"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    }
+  }
+}

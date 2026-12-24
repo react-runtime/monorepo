@@ -523,7 +523,7 @@ describe("abstract services in a story", () => {
       standalone(),
     )
     // Drawn past the types, which refuse it as a component (Relay read from above).
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
     expect(() => render(createElement(Alone as unknown as ComponentType))).toThrow(
       /reads \S+Relay, which nothing it is built over provides\. A shared service: declare it with withRootProviders/u,
     )
@@ -649,7 +649,7 @@ describe("abstract services in a story", () => {
       standalone(),
     )
     // Drawn past the types, which refuse it as a component.
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
     expect(() => render(createElement(Story as unknown as ComponentType))).toThrow(
       /HttpTransport is no composition's service of its own: .*Hub \(the composition of HubView\) binds \S+Transport to it.*Read \S+Transport from above, as below it nothing else is there/u,
     )
@@ -670,7 +670,7 @@ describe("abstract services in a story", () => {
     // @ts-expect-error -- DockService, which Pier reads from above, provided by no component named off-tree
     const Lacking = pipe(Boat, withOffTreeComponent(Pier), standalone())
     // Drawn past the types, which refuse it as a component.
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
     expect(() => render(createElement(Lacking as unknown as ComponentType))).toThrow(
       /withOffTreeComponent\(Dock\)/u,
     )
@@ -682,7 +682,7 @@ describe("abstract services in a story", () => {
     // @ts-expect-error -- TopService, which Mid reads from above, provided by no component named off-tree
     const Lacking = pipe(Leaf, withOffTreeComponent(Mid), standalone())
     // Drawn past the types, which refuse it as a component.
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
     expect(() => render(createElement(Lacking as unknown as ComponentType))).toThrow(
       /withOffTreeComponent\(Top\)/u,
     )
@@ -694,7 +694,7 @@ describe("abstract services in a story", () => {
     // @ts-expect-error -- HubService and Transport, read from above, provided by no component named off-tree
     const Unnamed = pipe(Spoke, standalone())
     // Drawn past the types, which refuse it as a component.
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the story the types refuse, drawn to pin the run time's refusal
     expect(() => render(createElement(Unnamed as unknown as ComponentType))).toThrow(
       /withOffTreeComponent\(Hub\)/u,
     )

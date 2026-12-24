@@ -98,14 +98,14 @@ interface Pinged {
  * carries its layer's requirements (Requires), two classes each requiring the other are
  * refused by type as they are declared (TS2310); the run time's refusal is what this pins.
  */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the cycle's requirement left out of the type, which refuses it
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the cycle's requirement left out of the type, which refuses it
 const pinging = Effect.gen(function* () {
   yield* Pong
   return { pinged: true as const }
 }) as Effect.Effect<Pinged>
 
 /** Pong's make, built over Ping, typed without it as Ping's is. */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the cycle's requirement left out of the type, which refuses it
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the cycle's requirement left out of the type, which refuses it
 const ponging = Effect.gen(function* () {
   yield* Ping
   return { pinged: true as const }
@@ -557,7 +557,7 @@ class Local extends Service<Local>()(
 ) {}
 
 /** Local read the way the types refuse (a cast): what the run time says of it. */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- read past the type that refuses it, for the run time's answer
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- read past the type that refuses it, for the run time's answer
 const localUnchecked = Local as unknown as Effect.Effect<{ readonly local: boolean }>
 
 /** A shared service whose make reads a component's service. */
@@ -575,7 +575,7 @@ class AtomReadsLocal extends Service<AtomReadsLocal>()(
 ) {}
 
 /** ReadsLocal read the way the types refuse (it is declared past them, below). */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- read past the type that refuses its declaration, for the run time's answer
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- read past the type that refuses its declaration, for the run time's answer
 const readsLocalUnchecked = ReadsLocal as unknown as Effect.Effect<
   Context.Service.Shape<typeof ReadsLocal>
 >
@@ -592,7 +592,7 @@ function ReadingLocalView(): JSX.Element {
 }
 
 /** AtomReadsLocal read the way the types refuse (it is declared past them, below). */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- read past the type that refuses its declaration, for the run time's answer
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- read past the type that refuses its declaration, for the run time's answer
 const atomReadsLocalUnchecked = AtomReadsLocal as unknown as Effect.Effect<
   Context.Service.Shape<typeof AtomReadsLocal>
 >
@@ -605,7 +605,7 @@ class ShowsAtomLocal extends Service<ShowsAtomLocal>()(
 ) {}
 const ReadingLocal = pipe(
   ReadingLocalView,
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- declared past the type that refuses it, for the run time's answer
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- declared past the type that refuses it, for the run time's answer
   withRootProviders(ReadsLocal as never),
   withComponentProviders(Local),
   withComponentProviders(ShowsReadsLocal),
@@ -617,7 +617,7 @@ function AtomReadingLocalView(): JSX.Element {
 }
 const AtomReadingLocal = pipe(
   AtomReadingLocalView,
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- declared past the type that refuses it, for the run time's answer
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- declared past the type that refuses it, for the run time's answer
   withRootProviders(AtomReadsLocal as never),
   withComponentProviders(Local, ShowsAtomLocal),
 )

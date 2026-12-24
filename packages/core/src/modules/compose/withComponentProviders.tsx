@@ -1125,7 +1125,7 @@ const composed = (
       return () => {
         frames.unmounted(token)
       }
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- placed again with what its last render drew it with, read only when mounting found it let go
+      // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed again with what its last render drew it with, read only when mounting found it let go
     }, [frames, token])
     // Its commit, as it lands (a layout effect, before the browser paints): what renders of its
     // composition React threw away before it built, in the frame it is drawn in, closed right after
@@ -1199,7 +1199,7 @@ const extended = (kind: string, View: object, step: Step): object => {
       View,
       ...(View[CHAIN].extending ?? []),
     ])
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the view takes the caller's props, which the higher-order components' signatures check
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the view takes the caller's props, which the higher-order components' signatures check
   const Plain = View as ComponentType<object>
   return composed(`${kind}(${nameOf(View)})`, { View: Plain, steps: [] }, step)
 }
@@ -1242,7 +1242,7 @@ type WrappedComposed<C> = C extends { readonly type: infer Memoized }
       : never
 
 /** A service's class as the scope tree looks it up: its key. */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service is a Context.Service class, its key: LayeredService names no more of it, as an intersection with Context.Key would not hold
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service is a Context.Service class, its key: LayeredService names no more of it, as an intersection with Context.Key would not hold
 const keyOf = (service: { readonly key: string }): Owned => service as unknown as Owned
 
 /** Whether a provision's component includes it now: withRootProviders' includeIf, true unset. */
@@ -1270,7 +1270,7 @@ interface Provisioned {
  */
 const moduleLayerOf = (service: LayeredService): Layer.Layer<unknown> =>
   Layer.provide(
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, whose requirements are known at run time alone: the nodes above meet them or the build fails, naming one
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, whose requirements are known at run time alone: the nodes above meet them or the build fails, naming one
     service.layer as Layer.Layer<unknown>,
     Layer.succeed(
       ComponentPropsHandle,
@@ -1286,7 +1286,7 @@ const moduleLayerOf = (service: LayeredService): Layer.Layer<unknown> =>
  */
 const layerOf = (service: LayeredService, props: PropsHandle): Layer.Layer<unknown> =>
   Layer.provide(
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, whose requirements are known at run time alone: the nodes above meet them (the scope tree hands its build their services) or the build fails, naming one
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, whose requirements are known at run time alone: the nodes above meet them (the scope tree hands its build their services) or the build fails, naming one
     service.layer as Layer.Layer<unknown>,
     Layer.succeed(ComponentPropsHandle, props),
   )
@@ -1602,7 +1602,7 @@ const configurer = (
   readonly optionsOf: (key: string) => ServiceOptions | RootOptions
 } => {
   const configured = Ref.makeUnsafe(HashMap.empty<string, ServiceOptions | RootOptions>())
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation of configure, whose generic signatures ComponentProvidersApi and RootProvidersApi type
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation of configure, whose generic signatures ComponentProvidersApi and RootProvidersApi type
   const api = {
     configure: (service: ServiceTag, options: ServiceOptions | RootOptions) => {
       // A component's service takes a component's options alone (ComponentProvidersApi).
@@ -1641,7 +1641,7 @@ const configurer = (
           )
         return rootBoundBy(service, concrete)
       }
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- configure's overloads type its options' service: a class implementing the abstract one
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- configure's overloads type its options' service: a class implementing the abstract one
       const implementation = concrete as Implementation
       return implementedBy(service, implementation)
     },
@@ -2050,7 +2050,7 @@ export const carriedServices = (
         key: service.key,
         layer: Layer.effect(
           service.tag,
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the binding's class, an Effect service class: yielded, its instance
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the binding's class, an Effect service class: yielded, its instance
           service.implementation as unknown as Effect.Effect<unknown>,
         ),
       },
@@ -2152,7 +2152,7 @@ export interface WithRootProviders {
   ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withRootProviders">
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for both forms, which WithRootProviders types
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for both forms, which WithRootProviders types
 export const withRootProviders = ((...args: ReadonlyArray<unknown>) => {
   // withComponentProviders' provisions, every one made at the root with its options, and what each
   // carries, walked down.
@@ -2236,7 +2236,7 @@ export interface WithModuleProviders {
   ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withModuleProviders">
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for both forms, which WithModuleProviders types
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for both forms, which WithModuleProviders types
 export const withModuleProviders = ((...args: ReadonlyArray<unknown>) => {
   const provisions = provisionsOf(args, "withModuleProviders")
   // Its services module-scoped, what they carry (their providers) declared for the app.
@@ -2263,7 +2263,7 @@ export const withModuleProviders = ((...args: ReadonlyArray<unknown>) => {
   }
 }) as WithModuleProviders
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for the three forms, which WithComponentProviders types
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for the three forms, which WithComponentProviders types
 export const withComponentProviders = ((...args: ReadonlyArray<unknown>) => {
   const provisions = provisionsOf(args, "withComponentProviders")
   // Its services made for each instance, what they carry (their providers) declared for the app,
@@ -2616,7 +2616,7 @@ export const withOffTreeComponent =
   > &
     Provides<ProvidesOf<C>> &
     Upstream<UpstreamOf<C>> => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the view as pipe hands it, its type the refusal alone when the order fails (OffTreeOrdered), which the types refuse before it runs
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the view as pipe hands it, its type the refusal alone when the order fails (OffTreeOrdered), which the types refuse before it runs
     const view = View as unknown as ComponentType<never>
     const composition = compositionOf(component)
     if (composition === undefined)
@@ -2628,7 +2628,7 @@ export const withOffTreeComponent =
       offTree: {
         composition,
         props: given ?? {},
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the stream of the props it is given, which its type takes
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the stream of the props it is given, which its type takes
         changes: changes as ((props: object) => Stream.Stream<object, unknown>) | undefined,
       },
       // Refused drawn anywhere but in a story's standalone(), which draws the component it names
@@ -2641,7 +2641,7 @@ export const withOffTreeComponent =
         return passing(input)
       },
     }
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the composition extended by a step making nothing, which the signature types
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the composition extended by a step making nothing, which the signature types
     return extended("withOffTreeComponent", view, step) as never
   }
 
@@ -2735,11 +2735,11 @@ export const withProps =
      */
     mapper?: (props: Props) => NoInfer<Props>,
   ) =>
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- a type parameter, not JSXElementConstructor<Props> itself: pipe then infers what withProps is handed from the step before it, where a parameter type of its own took the place of that step's result
+  // oxlint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- a type parameter, not JSXElementConstructor<Props> itself: pipe then infers what withProps is handed from the step before it, where a parameter type of its own took the place of that step's result
   <View extends JSXElementConstructor<Props>>(
     View: View,
   ): FunctionComponent<Props & Declared<Props>> & Declared<Props> =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the view as it is, or its composition with withProps' step, typed by the props it is declared to take (Declared, read by the steps after it)
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the view as it is, or its composition with withProps' step, typed by the props it is declared to take (Declared, read by the steps after it)
     (mapper === undefined
       ? View
       : extended("withProps", View, propsStep(mapper))) as unknown as FunctionComponent<
@@ -2750,7 +2750,7 @@ export const withProps =
 /** withProps' step for `mapper`. */
 const propsStep = <Props extends object>(mapper: (props: Props) => Props): PropsStep => ({
   apply: passing,
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the caller's props, which its type takes
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the caller's props, which its type takes
   mapped: mapper as unknown as (props: object) => object,
 })
 
@@ -2989,7 +2989,7 @@ const readByDescendant = (name: string): Error =>
  * props. Kept for this package's tests, whose views several compositions draw and read the nearest.
  */
 export const createServiceHook = <C extends object>(): ServiceHook<C> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the instance of the service handed, its tag's shape, as ServiceHook types it
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the instance of the service handed, its tag's shape, as ServiceHook types it
   useNearestService as ServiceHook<C>
 
 /** The instance of `service` the nearest composition provides: createServiceHook's hook. */

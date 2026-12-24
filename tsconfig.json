@@ -1,0 +1,24 @@
+// Every TypeScript project of the workspace, so `tsc -b` at the repository's root type-checks them
+// all. It holds no files and no options of its own: each project's tsconfig.json is its
+// configuration, over the shared base it extends (@react-runtime/common-tsconfig). A new TypeScript
+// project is listed here too.
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/common-tsconfig"
+    },
+    {
+      "path": "packages/common-eslint-config"
+    },
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/lint"
+    },
+    {
+      "path": "examples/hello-world"
+    }
+  ]
+}

@@ -93,12 +93,12 @@ type Hoc = <P extends object>(component: ComponentType<P>) => ComponentType<P>
 
 const HOCS: Readonly<Record<"observer" | "connect" | "plain", Hoc>> = {
   observer: <P extends object>(component: ComponentType<P>): ComponentType<P> =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- observer takes function components, which every component here is
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- observer takes function components, which every component here is
     observer(component as FunctionComponent<P>),
   connect: <P extends object>(component: ComponentType<P>): ComponentType<P> =>
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests; its result keeps the props it is handed and injects count
+    // oxlint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests; its result keeps the props it is handed and injects count
     connect((state: Count) => ({ count: state.count }))(
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- connect types the component it wraps by the props it injects, which it keeps
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- connect types the component it wraps by the props it injects, which it keeps
       component as ComponentType<object>,
     ),
   plain: <P extends object>(Inner: ComponentType<P>): ComponentType<P> =>
@@ -120,7 +120,7 @@ const arranged = (hoc: Hoc, place: 1 | 2 | 3 | 4): ComponentType<Props> => {
   const first = withComponentProviders(Above)
   const second = withComponentProviders(Higher)
   const declared = withProps<Props>()
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the arrangements out of order type as the composition order expects them not to; drawn, each takes Props
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the arrangements out of order type as the composition order expects them not to; drawn, each takes Props
   const typed = (component: unknown) => component as ComponentType<Props>
   if (place === 1) return typed(pipe(ArrangedView, hoc, declared, provided, first, second))
   if (place === 2) return typed(pipe(ArrangedView, declared, hoc, provided, first, second))

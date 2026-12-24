@@ -1,0 +1,26 @@
+{
+  "name": "@react-runtime/common-tsconfig",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The TypeScript compiler options every TypeScript project of the workspace type-checks with: base.json (the strictest checks), node.json (code Node runs, its types stripped) and browser.json (code a bundler serves to browsers), and the editor's TypeScript 7 (bin/editor.mts)",
+  "type": "module",
+  "exports": {
+    "./base.json": "./base.json",
+    "./node.json": "./node.json",
+    "./browser.json": "./browser.json",
+    "./effect.json": "./effect.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "base.json",
+    "node.json",
+    "browser.json",
+    "bin",
+    "lib"
+  ],
+  "scripts": {
+    "check": ". ../../scripts/gentle.sh && pnpm run typecheck && pnpm run format:check",
+    "typecheck": ". ../../scripts/gentle.sh && tsc -b",
+    "format:check": "prettier --check . --ignore-path ../../.prettierignore"
+  }
+}

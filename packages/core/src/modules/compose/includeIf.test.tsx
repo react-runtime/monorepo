@@ -183,7 +183,7 @@ interface Hooked {
 
 /** A composition the types refuse, drawn at run time: its typed hook, as it would have it. */
 const hookOf = (composition: unknown): Hooked["useService"] => {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a refused composition is typed never: its hook as its type would be, to draw it at run time
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a refused composition is typed never: its hook as its type would be, to draw it at run time
   const hooked = composition as Hooked
   return hooked.useService
 }

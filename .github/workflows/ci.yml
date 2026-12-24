@@ -22,31 +22,25 @@ jobs:
           fetch-depth: 0
       - run: git fetch --depth=1 origin +refs/tags/*:refs/tags/*
 
-      - uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "26"
-          cache: "pnpm"
+      - uses: ./.github/actions/node
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm typecheck
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-${{ github.ref_name }}-
+            turbo-${{ runner.os }}-
 
-      - name: Lint
+      # Every package's type check, lint, format check, tests and build (turbo.json).
+      - name: Check
         env:
-          # typescript-eslint's type-aware rules over the whole package need more than Node's default heap.
+          # Type-aware lint rules over a whole package need more than Node's default heap.
           NODE_OPTIONS: --max-old-space-size=8192
-        run: pnpm lint
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
+        run: pnpm check
 
       # Each package releases on its own (semantic-release-monorepo: only the commits that touch
       # it count), tagged core-v* and lint-v*.

@@ -1,0 +1,15 @@
+{
+  // Code a bundler (Vite, vinext) serves to browsers: resolved as the bundler resolves it, the
+  // DOM's types, and the language the browsers of Baseline "widely available" run (the lint's
+  // baseline-js and css/use-baseline hold APIs and CSS to the same browsers).
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./base.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "types": []
+  }
+}

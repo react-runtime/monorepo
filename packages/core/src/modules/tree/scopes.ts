@@ -1023,7 +1023,7 @@ const treeOf = (
       key: service.key,
       service,
       layer: Layer.provide(
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, whose requirements are known at run time alone: the root's and the other shared services meet them or the build fails, naming one
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, whose requirements are known at run time alone: the root's and the other shared services meet them or the build fails, naming one
         service.layer as Layer.Layer<unknown>,
         Layer.succeed(
           ComponentPropsHandle,
@@ -1902,7 +1902,7 @@ const treeOf = (
           ? Option.some(heldIn(rootServices, watch.key))
           : Option.none()
     const next = Option.map(instance, (one) => standInFor(watch, one))
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the presence atom's value: an Option, as it was set
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the presence atom's value: an Option, as it was set
     const now = watch.presence.pointer.current() as Option.Option<unknown>
     const same = Option.isNone(now)
       ? Option.isNone(next)
@@ -2001,7 +2001,7 @@ const treeOf = (
             ? hold.services
             : Context.add(
                 hold.services,
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a bound tag is an Effect service class (configure's types hold it), its instance the class's made for it
+                // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a bound tag is an Effect service class (configure's types hold it), its instance the class's made for it
                 hold.service.tag as Context.Key<unknown, unknown>,
                 readUnder(bindings, hold),
               ),
@@ -2106,7 +2106,7 @@ const treeOf = (
     const id = crypto.randomUUID()
     const scope = scopeFor(parent, settings)
     const holder = holderIn(scope, settings, label)
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what the nodes above and the root hold is known only at run time: a requirement they don't meet fails the build, naming it
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what the nodes above and the root hold is known only at run time: a requirement they don't meet fails the build, naming it
     const known = layer as Layer.Layer<unknown>
     const made = orClosed(scope, label, () => madeIn(id, parent, holder, known, settings))
     added(
@@ -2141,7 +2141,7 @@ const treeOf = (
       module: {
         service,
         key: service.key,
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what the nodes above and the root hold is known only at run time: a requirement they don't meet fails the build, naming it
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what the nodes above and the root hold is known only at run time: a requirement they don't meet fails the build, naming it
         layer: layer as Layer.Layer<unknown>,
         settings,
         made: false,
@@ -2215,7 +2215,7 @@ const treeOf = (
   ): void => {
     declarationChanged(id, (kept) => ({
       ...kept,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as declareModule's
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as declareModule's
       layer: layer as Layer.Layer<unknown>,
       settings,
     }))
@@ -2527,11 +2527,11 @@ const treeOf = (
       // The nearest node holding it, else the root's: walked up only as far as it is found.
       Option.match(nodeOf(id), {
         onNone: () =>
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the root's services carry no type: whether they hold `tag` is known only at run time, and checked here
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the root's services carry no type: whether they hold `tag` is known only at run time, and checked here
           Context.getOption(rootNow() as Context.Context<I>, tag),
         onSome: (node) =>
           Option.orElse(
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
+            // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
             Context.getOption(node.services as Context.Context<I>, tag),
             () => findFrom(node.parent)(tag),
           ),
@@ -2542,7 +2542,7 @@ const treeOf = (
     <I, S>(tag: Context.Key<I, S>): Option.Option<S> =>
       Option.flatMap(nodeOf(id), (node) =>
         Option.orElse(
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
           Context.getOption(node.services as Context.Context<I>, tag),
           () => findAbove(node.parent)(tag),
         ),
@@ -2688,7 +2688,7 @@ const treeOf = (
         return within(from).reduce<Option.Option<S>>(
           (nearest, node) =>
             Option.orElse(nearest, () =>
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
+              // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
               Context.getOption(node.services as Context.Context<I>, tag),
             ),
           Option.none(),

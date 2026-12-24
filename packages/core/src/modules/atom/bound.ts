@@ -19,6 +19,6 @@ const UNBOUND = Atom.make<unknown>(undefined)
 export const useBound = <A>(bound: Bound<A>): A => {
   const atom = Atom.isAtom(bound) ? bound : UNBOUND
   const read = useAtomValue(atom)
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an atom handed for a Bound<A> is an Atom<A>, and a value an A
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an atom handed for a Bound<A> is an Atom<A>, and a value an A
   return (atom === UNBOUND ? bound : read) as A
 }

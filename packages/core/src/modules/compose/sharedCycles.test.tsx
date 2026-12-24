@@ -151,25 +151,25 @@ const page = (children: JSX.Element | null): JSX.Element => (
 
 /** Pong, as Ping's atom reads it. */
 function pongNamed(): Effect.Effect<Named> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service class is an Effect of its shape; its requirement is what the test hides from the types
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service class is an Effect of its shape; its requirement is what the test hides from the types
   return Pong as unknown as Effect.Effect<Named>
 }
 
 /** Ping, as Pong's atom reads it. */
 function pingNamed(): Effect.Effect<Named> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongNamed's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongNamed's
   return Ping as unknown as Effect.Effect<Named>
 }
 
 /** Echo, as Call's atom reads it. */
 function echoNamed(): Effect.Effect<Named> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongNamed's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongNamed's
   return Echo as unknown as Effect.Effect<Named>
 }
 
 /** Call, as Echo's make reads it. */
 function callNamed(): Effect.Effect<Named> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongNamed's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongNamed's
   return Call as unknown as Effect.Effect<Named>
 }
 

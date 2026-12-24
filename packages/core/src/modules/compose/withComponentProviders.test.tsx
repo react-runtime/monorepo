@@ -541,7 +541,7 @@ interface Connected {
 const ConnectedInner = pipe(ConnectedView, withComponentProviders(TitleService))
 const Connected = pipe(
   ConnectedInner,
-  // eslint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
+  // oxlint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
   (component) => connect((state: Counter) => ({ count: state.count }))(component),
   withComponentProviders(EchoService),
 )
@@ -597,7 +597,7 @@ const ArrangedInner = pipe(
 
 const ArrangedOuter = pipe(
   ArrangedInner,
-  // eslint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
+  // oxlint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
   (component) => connect((state: Counter) => ({ count: state.count }))(component),
   withComponentProviders(BaseService),
 )
@@ -620,7 +620,7 @@ const WrappedInner = pipe(
 const Wrapped = pipe(
   WrappedInner,
   (component) => memo(component),
-  // eslint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
+  // oxlint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
   (component) => connect((state: Counter) => ({ count: state.count }))(component),
   withComponentProviders(BaseService),
 )
@@ -647,7 +647,7 @@ const counting = <P extends { readonly count: number }>(
 ): FunctionComponent<Omit<P, "count">> =>
   function Counting(props: Omit<P, "count">) {
     const [count, add] = useReducer((now: number) => now + 1, 1)
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the caller's props and the count are P, which TypeScript does not see through Omit
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the caller's props and the count are P, which TypeScript does not see through Omit
     const all = { ...props, count } as unknown as P
     return (
       <>

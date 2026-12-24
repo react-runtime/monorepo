@@ -3,3 +3,6 @@ dist/
 .generated/
 coverage/
 *.md
+# Written by the linters
+eslint-suppressions.json
+analyze-suppressions.json

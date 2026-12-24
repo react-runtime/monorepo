@@ -204,10 +204,10 @@ const KINDS = {
       return <Inner {...props} />
     },
   observer: (component) =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- observer takes function components, which every component here is
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- observer takes function components, which every component here is
     observer(component as FunctionComponent<object>),
   connect: (component) =>
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
+    // oxlint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
     connect((state: Count) => ({ count: state.count }))(component),
   hoisting: (Inner) => {
     function Hoisting(props: object) {
@@ -229,7 +229,7 @@ const KINDS = {
         </>
       )
     },
-  // eslint-disable-next-line @typescript-eslint/require-await -- React.lazy takes a function returning a module's promise; the module is here already
+  // oxlint-disable-next-line @typescript-eslint/require-await -- React.lazy takes a function returning a module's promise; the module is here already
   lazy: (Inner) => lazy(async () => ({ default: Inner })),
 } satisfies Readonly<Record<string, Hoc>>
 
@@ -260,9 +260,9 @@ const arranged = (
   const steps: ReadonlyArray<unknown> = named ? NAMED[form] : stepsOf(form)
   const hoc: ReadonlyArray<unknown> = kind === undefined ? [] : [KINDS[kind]]
   const functions = [...steps.slice(0, place - 1), ...hoc, ...steps.slice(place - 1)]
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- each function handed what the one before made, as pipe hands it; drawn, the arrangement takes Titled
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- each function handed what the one before made, as pipe hands it; drawn, the arrangement takes Titled
   return functions.reduce<unknown>(
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as above
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as above
     (component, next) => (next as (c: unknown) => unknown)(component),
     OrderedView,
   ) as ComponentType<Titled>
@@ -388,7 +388,7 @@ const expected = (kind: Kind | undefined, place: Place) => {
  * `draw` (a render) in an awaited act: React 19 reveals a boundary's content (a lazy part's) once
  * what it waited on settles only when its render began in an act scope still awaited.
  */
-const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // eslint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
+const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // oxlint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
 
 /** The title a line shows: `given`, or none where a component dropped the caller's props. */
 const titleOf = (titled: boolean, given: string): string => (titled ? given : "undefined")
@@ -458,6 +458,7 @@ const drawsInOrder = async ({ kind, place, named, strict, form }: Case): Promise
 describe.each(CASES.filter((one) => !expected(one.kind, one.place).split))(
   "$kind before step $place, $form, named $named, strict $strict",
   (one) => {
+    // oxlint-disable-next-line vitest/expect-expect -- older than the rule
     it("reads its props and services in the order written, builds each instance once, and lets them go", async () => {
       await drawsInOrder(one)
     })
@@ -576,7 +577,7 @@ function LateReader(): JSX.Element {
   return <p>{`child=${String(child.n)} parent=${String(child.parent)}`}</p>
 }
 
-// eslint-disable-next-line @typescript-eslint/require-await -- React.lazy takes a function returning a module's promise; the module is here already
+// oxlint-disable-next-line @typescript-eslint/require-await -- React.lazy takes a function returning a module's promise; the module is here already
 const LazyReader = lazy(async () => ({ default: LateReader }))
 
 function LateView(): JSX.Element {

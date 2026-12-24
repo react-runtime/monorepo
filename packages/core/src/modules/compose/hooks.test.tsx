@@ -42,7 +42,7 @@ interface Self {
 function SelfView({ self }: Self): JSX.Element {
   const hook: unknown = Reflect.get(self, "useService")
   if (typeof hook !== "function") return <p>no hook</p>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the hook as useService types it, read off whichever component carries it
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the hook as useService types it, read off whichever component carries it
   const read = hook as <S extends Context.Key<unknown, unknown>>(
     service: S,
   ) => Context.Service.Shape<S>
@@ -69,12 +69,12 @@ const hoisting = <C extends ComponentType<Self>>(Inner: C): C => {
 const observed = <P extends object>(component: FunctionComponent<P>) => observer(component)
 
 /** react-redux's connect, its count injected. */
-// eslint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
+// oxlint-disable-next-line @typescript-eslint/no-deprecated -- react-redux's connect, deprecated for its hooks, is a third-party higher-order component this tests
 const connected = connect((state: { readonly count: number }) => ({ count: state.count }))
 
 /** React.lazy, its component here already. */
 const lazied = <P extends object>(component: ComponentType<P>) =>
-  // eslint-disable-next-line @typescript-eslint/require-await -- React.lazy takes a function returning a module's promise; the module is here already
+  // oxlint-disable-next-line @typescript-eslint/require-await -- React.lazy takes a function returning a module's promise; the module is here already
   lazy(async () => ({ default: component }))
 
 // Between the steps.
@@ -182,7 +182,7 @@ function ReachingInnerView(): JSX.Element {
  * what it waited on settles only when its render began in an act scope still awaited.
  */
 const inAct = async <T,>(draw: () => T): Promise<T> =>
-  // eslint-disable-next-line @typescript-eslint/require-await -- an async act, which awaits what React schedules in its scope, is the point: draw itself awaits nothing
+  // oxlint-disable-next-line @typescript-eslint/require-await -- an async act, which awaits what React schedules in its scope, is the point: draw itself awaits nothing
   act(async () => draw())
 
 describe("a composition's own hook across another higher-order component", () => {
@@ -233,7 +233,7 @@ describe("a composition's own hook across another higher-order component", () =>
     const store = createStore(
       (state: { readonly count: number } | undefined) => state ?? { count: 1 },
     )
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- each composition takes its view's own props, Self, whatever wraps it
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- each composition takes its view's own props, Self, whatever wraps it
     const Drawn = Composed as unknown as ComponentType<Self>
     await inAct(() =>
       render(

@@ -1,0 +1,175 @@
+{
+  "eslint.config.ts": {
+    "import-x/no-relative-packages": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/modules/atom/SeededRegistry.tsx": {
+    "react/no-multi-comp": {
+      "count": 1
+    }
+  },
+  "src/modules/atom/kept.test.tsx": {
+    "react-perf/jsx-no-new-function-as-prop": {
+      "count": 1
+    }
+  },
+  "src/modules/atom/keptShape.test.ts": {
+    "functional/no-this-expressions": {
+      "count": 1
+    }
+  },
+  "src/modules/atom/lifecycle.test.tsx": {
+    "react-perf/jsx-no-new-function-as-prop": {
+      "count": 1
+    }
+  },
+  "src/modules/atom/runtime.test.tsx": {
+    "react-perf/jsx-no-new-function-as-prop": {
+      "count": 3
+    }
+  },
+  "src/modules/atom/ssr.test.tsx": {
+    "unicorn/no-unsafe-dom-html": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/Service.ts": {
+    "functional/no-class-inheritance": {
+      "count": 2
+    },
+    "functional/no-classes": {
+      "count": 2
+    }
+  },
+  "src/modules/compose/chains.test.tsx": {
+    "functional/prefer-tacit": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/componentBound.test.tsx": {
+    "testing-library/prefer-user-event": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/hooks.test.tsx": {
+    "functional/prefer-tacit": {
+      "count": 8
+    }
+  },
+  "src/modules/compose/kept.ts": {
+    "functional/no-this-expressions": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/lazyChains.test.tsx": {
+    "testing-library/prefer-user-event": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/optional.test.tsx": {
+    "testing-library/prefer-user-event": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/orderings.test.tsx": {
+    "functional/prefer-tacit": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/rebuildFailure.test.tsx": {
+    "functional/no-class-inheritance": {
+      "count": 1
+    },
+    "functional/no-classes": {
+      "count": 1
+    },
+    "functional/no-this-expressions": {
+      "count": 2
+    }
+  },
+  "src/modules/compose/recursive.test.tsx": {
+    "@eslint-react/no-unused-props": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/root.test.tsx": {
+    "@eslint-react/no-unused-props": {
+      "count": 3
+    }
+  },
+  "src/modules/compose/rootSwap.test.tsx": {
+    "functional/no-class-inheritance": {
+      "count": 1
+    },
+    "functional/no-classes": {
+      "count": 1
+    },
+    "functional/no-this-expressions": {
+      "count": 2
+    },
+    "testing-library/prefer-user-event": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/suspense.test.tsx": {
+    "functional/prefer-tacit": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/swap.test.tsx": {
+    "functional/no-class-inheritance": {
+      "count": 1
+    },
+    "functional/no-classes": {
+      "count": 1
+    },
+    "functional/no-this-expressions": {
+      "count": 2
+    },
+    "testing-library/prefer-user-event": {
+      "count": 1
+    }
+  },
+  "src/modules/compose/withComponentProviders.test.tsx": {
+    "functional/prefer-tacit": {
+      "count": 3
+    }
+  },
+  "src/modules/compose/withProps.test.tsx": {
+    "react-perf/jsx-no-new-function-as-prop": {
+      "count": 1
+    }
+  },
+  "src/modules/keys/serviceKeys.ts": {
+    "functional/no-this-expressions": {
+      "count": 1
+    },
+    "unicorn/no-this-outside-of-class": {
+      "count": 1
+    }
+  },
+  "src/modules/testing/roots.test.tsx": {
+    "functional/prefer-tacit": {
+      "count": 1
+    }
+  },
+  "src/modules/testing/standalone.test.tsx": {
+    "react-perf/jsx-no-new-function-as-prop": {
+      "count": 1
+    }
+  },
+  "src/modules/tree/compositions.test.ts": {
+    "unicorn/consistent-function-scoping": {
+      "count": 2
+    }
+  },
+  "src/modules/tree/scopes.ts": {
+    "unicorn/prefer-set-methods": {
+      "count": 2
+    }
+  }
+}

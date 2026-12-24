@@ -104,7 +104,7 @@ export const subscribeOnRead = (tag: { readonly key: string }): void => {
         : Reflect.apply(evaluated, tag, [fiber])
     },
   })
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service class is an Effect of its service, evaluated as above
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service class is an Effect of its service, evaluated as above
   const asEffect = tag as unknown as Effect.Effect<unknown>
   if (Reflect.get(tag, "use") === EFFECT_USE)
     Reflect.defineProperty(tag, "use", {

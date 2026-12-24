@@ -15,7 +15,7 @@ import { serviceNameRule } from "./serviceName.ts"
  * `no-build-time-calls`. typescript-eslint's rule module is ESLint's rule at run time; their
  * declared types differ in the context's.
  */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- typescript-eslint's RuleModule is ESLint's rule at run time; their declared types differ in the context's
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- typescript-eslint's RuleModule is ESLint's rule at run time; their declared types differ in the context's
 export const plugin = Object.freeze({
   meta: Object.freeze({ name: "react-runtime" }),
   rules: Object.freeze({

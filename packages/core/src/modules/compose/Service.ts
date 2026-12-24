@@ -493,7 +493,7 @@ export const Service = <Self, Shape = NoShape>(): [Shape] extends [NoShape]
   : unknown extends SwappableShape<Shape>
     ? AbstractServiceMaker<Self, Shape, ServiceMark>
     : SwappableShape<Shape> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the class's statics and marked instance, typed by its signature; `(id)`, `(id, make)`, or `(id, providers, make)`
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the class's statics and marked instance, typed by its signature; `(id)`, `(id, make)`, or `(id, providers, make)`
   ((
     ...given:
       | readonly [id: string]

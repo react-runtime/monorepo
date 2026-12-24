@@ -1,0 +1,59 @@
+{
+  // A project on Effect: the Effect language service as a plugin, its diagnostics as warnings,
+  // which the type check reports and fails on (@effect/tsgo's build of TypeScript 7, `tsc -b`) and
+  // the editor shows (TypeScript 6's language service and this plugin), and its service keys named
+  // by their module. Extended beside base.json, node.json or worker.json (`"extends": [...,
+  // "@react-runtime/common-tsconfig/effect.json"]`).
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "diagnosticSeverity": {
+          "anyUnknownInErrorContext": "warning",
+          "deterministicKeys": "warning",
+          "catchUnfailableEffect": "warning",
+          "leakingRequirements": "warning",
+          "returnEffectInGen": "warning",
+          "runEffectInsideEffect": "warning",
+          "schemaSyncInEffect": "warning",
+          "tryCatchInEffectGen": "warning",
+          "catchAllToMapError": "warning",
+          "effectFnOpportunity": "warning",
+          "effectMapFlatten": "warning",
+          "effectMapVoid": "warning",
+          "effectSucceedWithVoid": "warning",
+          "flatMapToMap": "warning",
+          "redundantSchemaTagIdentifier": "warning",
+          "schemaStructWithTag": "warning",
+          "unnecessaryEffectGen": "warning",
+          "unnecessaryFailYieldableError": "warning",
+          "unnecessaryPipe": "warning",
+          "unnecessaryPipeChain": "warning",
+          // Rules @effect/tsgo reports by default that the language service on TypeScript 6 did not
+          // run here, off so TypeScript 7's check finds what 6's did (adopting any is a step of its
+          // own).
+          "unstableApiUsage": "off",
+          "experimentalApiUsage": "off",
+          "schemaClassMissingBrand": "off",
+          "schemaNumber": "off",
+          "lazyEffect": "off",
+          "flatMapConditionalToFilterOrFail": "off",
+          "flatMapMapToZipWith": "off",
+          "preferUnsafeConstructor": "off"
+        },
+        // Effect's own service classes (Context.Service) keyed by their module. A class of a
+        // `Service<X>` factory writes its name instead, which its serviceKeys Vite plugin turns
+        // into this same key as the module is compiled, so no `custom` pattern checks it (one did,
+        // with `extendedKeyDetection`, through the factories' `@effect-identifier` parameter).
+        "keyPatterns": [
+          {
+            "target": "service",
+            "pattern": "default",
+            "skipLeadingPath": ["src/modules/", "src/services/", "src/"]
+          }
+        ]
+      }
+    ]
+  }
+}
