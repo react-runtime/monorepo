@@ -23,7 +23,21 @@ pnpm test
 pnpm build
 ```
 
-Releases are made by semantic-release from conventional commits on `master`.
+### Releasing
+
+Push conventional commits to `master`: CI releases each package with semantic-release and publishes
+it with npm's trusted publishing. A machine needs access to push to GitHub, and no npm login.
+
+A **new public package** needs one step by hand first, as npm lets a package trust CI only once it
+exists. The dev container says so when it opens. A maintainer with two-factor authentication on npm:
+
+1. adds the package's folder to the `for pkg in` lists in `.github/workflows/ci.yml` and to the
+   root's `release` script;
+2. runs `pnpm run npm:setup`, which logs in to npm, publishes a placeholder and has the package
+   trust `ci.yml`, asking before each;
+3. releases from CI **within two days**: a trust setting not used by then expires. Then, or when npm
+   says one exists already: `npm trust list <package>`, `npm trust revoke <package> --id <id>`, and
+   run the setup again.
 
 ## Licence
 
