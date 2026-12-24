@@ -17,6 +17,10 @@
   // Use 'postCreateCommand' to run commands after the container is created.
 
   "postCreateCommand": "pnpm install",
+
+  // In a terminal as a window attaches: names a public package npm does not have yet, which CI
+  // cannot publish until a maintainer runs `pnpm run npm:setup`. Silent otherwise; needs no login.
+  "postAttachCommand": "node scripts/npm-setup.mts --status || true",
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
     "ghcr.io/devcontainers/features/node:1": {}
