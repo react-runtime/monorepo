@@ -10,7 +10,10 @@
     "test": "pnpm -r run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "release": "pnpm --filter ./packages/core exec semantic-release && pnpm --filter ./packages/lint exec semantic-release"
+    "release": "pnpm --filter ./packages/core exec semantic-release && pnpm --filter ./packages/lint exec semantic-release",
+    "docs:dev": "vitepress dev packages/core/docs",
+    "docs:build": "vitepress build packages/core/docs",
+    "docs:preview": "vitepress preview packages/core/docs"
   },
   "devDependencies": {
     "@semantic-release/commit-analyzer": "13.0.1",
@@ -20,6 +23,7 @@
     "conventional-changelog-conventionalcommits": "^8.0.0",
     "prettier": "^3.10.1",
     "semantic-release": "25.0.9",
-    "semantic-release-monorepo": "8.0.2"
+    "semantic-release-monorepo": "8.0.2",
+    "vitepress": "1.6.4"
   }
 }

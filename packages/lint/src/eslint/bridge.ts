@@ -147,7 +147,7 @@ const ruleFor = (name: string): Rule.RuleModule => ({
     type: name === "atom-service-chain-info" ? "suggestion" : "problem",
     docs: {
       description: `${RULE_SET}/${name}, judged on TypeScript 7`,
-      url: `https://github.com/react-runtime/react-runtime/blob/master/packages/core/README.md#${name}`,
+      url: `https://react-runtime.github.io/react-runtime/rules#${name}`,
     },
     schema: [],
     messages: {

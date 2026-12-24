@@ -202,7 +202,7 @@ nothing changed.
 | `no-plain-atoms` | no | ESLint only |
 
 Each rule is documented in
-[the react-runtime README](https://github.com/react-runtime/react-runtime/blob/master/packages/core/README.md#composition-order),
+[the Lint rules guide](https://react-runtime.github.io/react-runtime/rules#composition-order),
 under its own name.
 
 ## Licence
