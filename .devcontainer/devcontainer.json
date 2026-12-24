@@ -41,9 +41,10 @@
   ],
   "postCreateCommand": "bash /opt/devcontainer/bin/setup.sh",
   "waitFor": "postCreateCommand",
-  // In a terminal as a window attaches: names a public package npm does not have yet, which CI
-  // cannot publish until a maintainer runs `pnpm run npm:setup`. Silent otherwise; needs no login.
-  "postAttachCommand": "node scripts/npm-setup.mts --status || true",
+  // In a terminal as a window attaches: gh signed in with the host's git credential, which VS Code
+  // relays only while a window is attached (bin/gh-login.sh); then names a public package npm does
+  // not have yet, which CI cannot publish until a maintainer runs `pnpm run npm:setup`.
+  "postAttachCommand": "bash /opt/devcontainer/bin/gh-login.sh; node scripts/npm-setup.mts --status || true",
   "portsAttributes": {
     "8890-8893": {
       "label": "Local extensions' servers (MCP; eslint-link's ESLint sessions on 8893)",
