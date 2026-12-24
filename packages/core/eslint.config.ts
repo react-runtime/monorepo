@@ -14,7 +14,8 @@ const TESTS = ["src/**/*.test.{ts,tsx}", "src/test/**"]
 const NODE = [...TESTS, "*.config.ts", "scripts/**"]
 
 export default defineConfig([
-  globalIgnores(["dist", "coverage", ".generated"]),
+  // docs/: the VitePress site, built by the root's docs:build and in no tsconfig.
+  globalIgnores(["dist", "coverage", ".generated", "docs"]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
