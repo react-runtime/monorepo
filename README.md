@@ -23,6 +23,15 @@ pnpm test
 pnpm build
 ```
 
+### Dev container
+
+Open the repository in VS Code and pick **Dev Containers: Reopen in Container**. The image is built on your machine from `.devcontainer/` alone, with no login; the first build takes a few minutes. It brings Node, pnpm, GitHub's CLI, Claude Code, and this repository's own tooling, built from source:
+
+- **`.devcontainer/extensions/`**: VS Code extensions. `claude-link` shares the window's language servers with Claude Code, `eslint-link` shows the TypeScript 7 rules in the editor, `claude-sessions` resumes sessions left open, `startup-pages` opens configured pages, `workspace-scripts` lists every package's scripts under **Run Task**, and `late-start` starts extensions that VS Code gave up on while its window was hidden.
+- **`.devcontainer/plugins/`**: Claude Code plugins. `dev-container` holds the extensions' MCP servers and the hooks; the `relay-claude-*` plugins report the editor's errors to Claude Code.
+
+They are private packages of the workspace, so `pnpm run check` covers them and nothing publishes them. Rebuild the container after changing one. Logins and caches are kept in Docker volumes named after the folder.
+
 ### Releasing
 
 Push conventional commits to `master`: CI releases each package with semantic-release and publishes

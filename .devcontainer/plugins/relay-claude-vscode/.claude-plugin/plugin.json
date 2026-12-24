@@ -1,0 +1,25 @@
+{
+  "name": "relay-claude-vscode",
+  "description": "GraphQL, CSS, JSON, Markdown and HTML for Claude Code through the VS Code window's claude-link, one relay for them all: what the window's language servers push (the GraphQL extension, markdownlint) and ESLint's findings from claude-link's ESLint worker, wherever a package's config lints the file; the window alone, no server of its own",
+  "version": "0.1.0",
+  "lspServers": {
+    "vscode": {
+      "command": "node",
+      "args": [
+        "--conditions=workspace-source",
+        "${CLAUDE_PLUGIN_ROOT}/../relay-claude-common/dist/relay.mjs",
+        "--link=8890"
+      ],
+      "workspaceFolder": "${CLAUDE_PROJECT_DIR}",
+      "extensionToLanguage": {
+        ".graphql": "graphql",
+        ".graphqls": "graphql",
+        ".css": "css",
+        ".json": "json",
+        ".jsonc": "jsonc",
+        ".md": "markdown",
+        ".html": "html"
+      }
+    }
+  }
+}

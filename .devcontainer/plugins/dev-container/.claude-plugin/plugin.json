@@ -1,0 +1,5 @@
+{
+  "name": "dev-container",
+  "description": "The dev container for Claude Code: the local extensions' MCP servers, the list of sessions left open kept up to date, and Docker commands that would mount a host folder refused",
+  "version": "0.1.0"
+}

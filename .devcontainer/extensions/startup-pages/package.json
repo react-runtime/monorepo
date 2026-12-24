@@ -1,0 +1,147 @@
+{
+  "name": "startup-pages",
+  "publisher": "local",
+  "private": true,
+  "version": "0.5.0",
+  "displayName": "Startup Pages",
+  "description": "Opens configured web pages in editor tabs at startup, unless a tab already shows them; lists, opens and reloads them for Claude Code over MCP",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0",
+    "node": ">=24.22"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "type": "module",
+  "imports": {
+    "#/build": "./build.ts",
+    "#/package.json": "./package.json",
+    "#/*": "./src/*.ts"
+  },
+  "main": "./dist/extension.cjs",
+  "files": [
+    "dist/extension.cjs",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "tsc -b && rolldown -c",
+    "typecheck": ". ../../../scripts/gentle.sh && tsc -b",
+    "lint": ". ../../../scripts/gentle.sh && oxlint && eslint . --max-warnings 0 && workspace-analyze",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path ../../../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../../../.prettierignore",
+    "test": ". ../../../scripts/gentle.sh && node --test src/*.test.ts",
+    "check": ". ../../../scripts/gentle.sh && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
+    "package": "pnpm run build && npx --yes @vscode/vsce@4.0.0 package --no-dependencies --allow-missing-repository --out startup-pages.vsix"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "startupPages.open",
+        "title": "Open Page",
+        "category": "Startup Pages"
+      },
+      {
+        "command": "startupPages.space",
+        "title": "Press Space in the Page",
+        "category": "Startup Pages"
+      },
+      {
+        "command": "startupPages.reload",
+        "title": "Reload Page",
+        "category": "Startup Pages"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "startupPages.space",
+        "key": "space",
+        "when": "activeEditor == 'workbench.editor.browser' && browserFocused && !inputFocus"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "startupPages.space",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Startup Pages",
+      "properties": {
+        "startupPages.pages": {
+          "type": "array",
+          "default": [],
+          "description": "Pages to open in an editor tab when the window starts, each once its server answers and its port is forwarded, unless a tab has already loaded it or its startup is false. Startup Pages: Open Page opens any of them by hand.",
+          "items": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "The address to open, such as http://localhost:8765/."
+              },
+              "title": {
+                "type": "string",
+                "description": "The page's <title>. VS Code's integrated browser labels a loaded page's tab with it; a tab showing the page under any other label has not loaded it and is replaced. Without it the page is opened afresh at every startup."
+              },
+              "probe": {
+                "type": "string",
+                "description": "The address polled until it answers 200, from the workspace side. Defaults to url with localhost replaced by 127.0.0.1."
+              },
+              "forward": {
+                "type": "boolean",
+                "default": true,
+                "description": "Wait for VS Code to forward the page's port to the local machine before opening it, which creates the forward. False for a port that reaches the local machine some other way, such as one published by Docker."
+              },
+              "startup": {
+                "type": "boolean",
+                "default": true,
+                "description": "Open the page when the window starts. False for a page opened only by hand, from Startup Pages: Open Page."
+              },
+              "theme": {
+                "type": "string",
+                "description": "An address on the page's server, from the workspace side, that is told VS Code's color theme so the page can follow it: a JSON POST of {\"kind\": \"light\" | \"dark\" | \"high-contrast\" | \"high-contrast-light\"} once the server answers, on every theme change, and whenever the server answers a GET of the same address, waited on with ?since=N, with no kind (as after a restart)."
+              },
+              "space": {
+                "type": "string",
+                "description": "An address on the page's server, from the workspace side, that is told Space pressed in the page's integrated browser tab while VS Code, not the page, has the keyboard, such as after a click on the tab's reload button: a JSON POST of {\"key\": \" \"}. The page never sees such a press itself."
+              },
+              "focus": {
+                "type": "string",
+                "description": "An address on the page's server, from the workspace side, that the extension waits on for the page to ask for the keyboard, as after a reload made in its tab: a GET answered with {\"version\": N}, the count of requests, once it passes ?since=N. On each new request the page's tab is focused, which hands the page the keyboard."
+              }
+            }
+          }
+        },
+        "startupPages.openOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the configured pages when the window starts. Startup Pages: Open Page still opens one by hand."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/vscode": "~1.74.0",
+    "rolldown": "^1.2.19",
+    "common-mcp": "workspace:*",
+    "@react-runtime/common-eslint-config": "workspace:*",
+    "@react-runtime/common-tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "effect": "^4.1.5"
+  }
+}

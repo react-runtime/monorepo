@@ -31,3 +31,6 @@ Thumbs.db
 
 # Turborepo's cache and task logs
 .turbo/
+
+# The dev container's built extensions
+*.vsix

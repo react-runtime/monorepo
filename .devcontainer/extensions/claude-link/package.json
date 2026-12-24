@@ -1,0 +1,60 @@
+{
+  "name": "claude-link",
+  "publisher": "local",
+  "private": true,
+  "version": "0.3.18",
+  "displayName": "Claude Link",
+  "description": "The VS Code window for Claude Code: its renames, file moves with import updates and code actions as MCP tools, and its language servers' answers for relay-claude-common",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0",
+    "node": ">=24.22"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "type": "module",
+  "imports": {
+    "#/build": "./build.ts",
+    "#/package.json": "./package.json",
+    "#/*": "./src/*.ts"
+  },
+  "main": "./dist/extension.cjs",
+  "files": [
+    "dist/extension.cjs",
+    "dist/lintWorker.cjs",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "tsc -b && rolldown -c",
+    "typecheck": ". ../../../scripts/gentle.sh && tsc -b",
+    "lint": ". ../../../scripts/gentle.sh && oxlint && eslint . --max-warnings 0 && workspace-analyze",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path ../../../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../../../.prettierignore",
+    "test": ". ../../../scripts/gentle.sh && node --test src/*.test.ts",
+    "check": ". ../../../scripts/gentle.sh && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
+    "package": "pnpm run build && npx --yes @vscode/vsce@4.0.0 package --no-dependencies --allow-missing-repository --out claude-link.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/vscode": "~1.74.0",
+    "@types/ws": "^8.18.2",
+    "@typescript/native": "npm:typescript@~7.1.2",
+    "common-mcp": "workspace:*",
+    "rolldown": "^1.2.19",
+    "@react-runtime/common-eslint-config": "workspace:*",
+    "@react-runtime/common-tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "effect": "^4.1.5",
+    "ws": "^8.23.1"
+  }
+}

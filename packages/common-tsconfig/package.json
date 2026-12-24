@@ -9,6 +9,7 @@
     "./node.json": "./node.json",
     "./browser.json": "./browser.json",
     "./effect.json": "./effect.json",
+    "./vscode-extension.json": "./vscode-extension.json",
     "./package.json": "./package.json"
   },
   "files": [

@@ -1,0 +1,17 @@
+# Only what the image is built from.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!patches
+!scripts/gentle.sh
+!packages/common-eslint-config
+!packages/common-tsconfig
+!.devcontainer/bin
+!.devcontainer/extensions
+!.devcontainer/plugins
+!.devcontainer/versions.env
+**/node_modules
+**/dist
+**/*.vsix
+**/.turbo
