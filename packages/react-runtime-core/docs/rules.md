@@ -411,7 +411,7 @@ and reads the package's other files from TypeScript's program, so it needs type 
 package is the folder of the nearest `package.json`. Two packages may share a name, which their
 keys keep apart at run time but which the types do not where an app uses both. Classes declared
 inside functions are not counted. Test files that are apps of their own can turn it off for them
-in package.json (`react-runtime-lint`'s `off`, see [the lint README](https://github.com/react-runtime/react-runtime/tree/master/packages/lint#readme)).
+in package.json (`react-runtime-lint`'s `off`, see [the lint README](https://github.com/react-runtime/react-runtime/tree/master/packages/react-runtime-lint#readme)).
 
 ## atom-service-chain-info
 

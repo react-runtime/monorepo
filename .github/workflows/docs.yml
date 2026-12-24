@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
     paths:
-      - "packages/core/docs/**"
+      - "packages/react-runtime-core/docs/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -40,7 +40,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: packages/core/docs/.vitepress/dist
+          path: packages/react-runtime-core/docs/.vitepress/dist
 
   deploy:
     needs: build

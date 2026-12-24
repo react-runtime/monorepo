@@ -1,7 +1,7 @@
 import * as lint from "@react-runtime/common-eslint-config"
 import { defineConfig, globalIgnores } from "eslint/config"
 // The workspace's own plugin, from its sources (no build needed, no dependency cycle).
-import reactRuntime from "../lint/src/eslint.ts"
+import reactRuntime from "../react-runtime-lint/src/eslint.ts"
 
 // The tests, which Vitest runs in Node (the DOM's in jsdom), and their setup.
 const TESTS = ["src/**/*.test.{ts,tsx}", "src/test/**"]

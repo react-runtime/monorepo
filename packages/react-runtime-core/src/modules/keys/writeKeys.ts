@@ -57,9 +57,10 @@ const PACKAGE = "@react-runtime/core"
 
 /**
  * A file of this package, its sources or its build: installed (`@react-runtime/core/`) or in its
- * own repo (`packages/core/`).
+ * own repo (`packages/react-runtime-core/`).
  */
-const OF_THIS_PACKAGE = /[/\\](?:@react-runtime[/\\]core|packages[/\\]core)[/\\](?:dist|src)[/\\]/u
+const OF_THIS_PACKAGE =
+  /[/\\](?:@react-runtime[/\\]core|packages[/\\]react-runtime-core)[/\\](?:dist|src)[/\\]/u
 
 /** The factories whose classes have keys. */
 const FACTORIES: ReadonlySet<string> = new Set(["Service"])

@@ -13,11 +13,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "postinstall": "node packages/common-tsconfig/bin/editor.mts && effect-tsgo patch --typescript",
-    "release": "pnpm --filter ./packages/core exec semantic-release && pnpm --filter ./packages/lint exec semantic-release",
+    "release": "pnpm --filter ./packages/react-runtime-core exec semantic-release && pnpm --filter ./packages/react-runtime-lint exec semantic-release",
     "npm:setup": "node scripts/npm-setup.mts",
-    "docs:dev": "vitepress dev packages/core/docs",
-    "docs:build": "vitepress build packages/core/docs",
-    "docs:preview": "vitepress preview packages/core/docs"
+    "docs:dev": "vitepress dev packages/react-runtime-core/docs",
+    "docs:build": "vitepress build packages/react-runtime-core/docs",
+    "docs:preview": "vitepress preview packages/react-runtime-core/docs"
   },
   "devDependencies": {
     "@effect/language-service": "^0.87.5",

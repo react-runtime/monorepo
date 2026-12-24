@@ -17,12 +17,12 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/react-runtime/react-runtime.git",
-    "directory": "packages/lint"
+    "directory": "packages/react-runtime-lint"
   },
   "bugs": {
     "url": "https://github.com/react-runtime/react-runtime/issues"
   },
-  "homepage": "https://github.com/react-runtime/react-runtime/tree/master/packages/lint#readme",
+  "homepage": "https://github.com/react-runtime/react-runtime/tree/master/packages/react-runtime-lint#readme",
   "type": "module",
   "exports": {
     ".": {
