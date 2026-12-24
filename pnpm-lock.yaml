@@ -73,7 +73,7 @@ importers:
     dependencies:
       '@react-runtime/core':
         specifier: workspace:*
-        version: link:../../packages/core
+        version: link:../../packages/react-runtime-core
       effect:
         specifier: ^4.1.5
         version: 4.1.5
@@ -220,7 +220,7 @@ importers:
 
   packages/common-tsconfig: {}
 
-  packages/core:
+  packages/react-runtime-core:
     dependencies:
       magic-string:
         specifier: ^1.4.5
@@ -302,7 +302,7 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@types/node@26.6.12)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
-  packages/lint:
+  packages/react-runtime-lint:
     devDependencies:
       '@effect/atom-react':
         specifier: 4.1.5
@@ -315,7 +315,7 @@ importers:
         version: link:../common-tsconfig
       '@react-runtime/core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../react-runtime-core
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.12

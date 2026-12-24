@@ -12,10 +12,10 @@
       "path": "packages/common-eslint-config"
     },
     {
-      "path": "packages/core"
+      "path": "packages/react-runtime-core"
     },
     {
-      "path": "packages/lint"
+      "path": "packages/react-runtime-lint"
     },
     {
       "path": "examples/hello-world"

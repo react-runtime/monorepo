@@ -48,17 +48,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for pkg in core lint; do
+          for pkg in react-runtime-core react-runtime-lint; do
             cd "$GITHUB_WORKSPACE/packages/$pkg"
             VERSION=$(pnpm exec semantic-release --dry-run | grep "The next release version is" | awk '{print $NF}')
             [ -n "$VERSION" ] || continue
-            rm -rf /tmp/releases/$pkg
-            mkdir -p /tmp/releases/$pkg
-            npm pack --pack-destination /tmp/releases/$pkg
-            cd /tmp/releases/$pkg
-            mv *.tgz $pkg-v$VERSION.tgz
-            tar -xzf $pkg-v$VERSION.tgz
-            zip -r $pkg-v$VERSION.zip package
+            # Named as the tag: core, lint (.releaserc.json's assets).
+            name=${pkg#react-runtime-}
+            rm -rf /tmp/releases/$name
+            mkdir -p /tmp/releases/$name
+            npm pack --pack-destination /tmp/releases/$name
+            cd /tmp/releases/$name
+            mv *.tgz $name-v$VERSION.tgz
+            tar -xzf $name-v$VERSION.tgz
+            zip -r $name-v$VERSION.zip package
             rm -rf package
           done
 
@@ -67,6 +69,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for pkg in core lint; do
+          for pkg in react-runtime-core react-runtime-lint; do
             (cd packages/$pkg && pnpm exec semantic-release)
           done

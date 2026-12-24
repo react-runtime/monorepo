@@ -39,7 +39,7 @@ export default defineConfig({
     search: { provider: "local" },
     socialLinks: [{ icon: "github", link: repo }],
     editLink: {
-      pattern: `${repo}/edit/master/packages/core/docs/:path`,
+      pattern: `${repo}/edit/master/packages/react-runtime-core/docs/:path`,
       text: "Edit this page on GitHub",
     },
     footer: { message: "Released under the MIT licence." },

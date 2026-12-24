@@ -17,12 +17,12 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/react-runtime/react-runtime.git",
-    "directory": "packages/core"
+    "directory": "packages/react-runtime-core"
   },
   "bugs": {
     "url": "https://github.com/react-runtime/react-runtime/issues"
   },
-  "homepage": "https://github.com/react-runtime/react-runtime/tree/master/packages/core#readme",
+  "homepage": "https://github.com/react-runtime/react-runtime/tree/master/packages/react-runtime-core#readme",
   "type": "module",
   "exports": {
     ".": {
