@@ -12,7 +12,7 @@ npm install @react-runtime/core effect react
 
 Peer dependencies: `effect` ^4.1.5 and `react` ^19.3.1. The `./atom` entry also needs
 `@effect/atom-react`, and the `./vite` entry `vite`. The lint rules (below) are a package of their
-own, [`@react-runtime/lint`](https://github.com/react-runtime/monorepo/tree/master/packages/lint), whose peers are
+own, [`@react-runtime/lint`](https://github.com/react-runtime/react-runtime/tree/master/packages/lint), whose peers are
 `@typescript/native` (TypeScript 7) and `effect`; its opt-in ESLint plugin also needs `eslint`,
 `@typescript-eslint/utils` and `typescript`.
 TypeScript users need `moduleResolution` set to `bundler`, `node16` or `nodenext`, as Effect 4
@@ -1578,7 +1578,7 @@ severity alone (`workbench.colorCustomizations`' `editorInfo.foreground`).
   components, as `eslint-plugin-react-refresh`'s `extraHOCs` does.
 
 To work on the packages themselves, in a clone of
-[github.com/react-runtime/monorepo](https://github.com/react-runtime/monorepo): `pnpm install`,
+[github.com/react-runtime/react-runtime](https://github.com/react-runtime/react-runtime): `pnpm install`,
 then `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` (the runtime's build generates
 `.generated/serviceRuntime.d.ts` first).
 
