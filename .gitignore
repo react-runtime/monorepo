@@ -28,3 +28,6 @@ Thumbs.db
 
 # VitePress
 .vitepress/cache/
+
+# Turborepo's cache and task logs
+.turbo/

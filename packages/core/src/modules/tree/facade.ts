@@ -122,7 +122,7 @@ const forwardFunction = (at: Path, parent: Path, pointer: Pointer): unknown => {
 const facadeOfValue = (first: unknown, at: Path, parent: Path, pointer: Pointer): unknown => {
   if (Atom.isAtom(first)) return forwardAtom(first, at, pointer)
   if (typeof first === "function")
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a function of the shape, told apart from a class by its source
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a function of the shape, told apart from a class by its source
     return isClass(first as (...args: ReadonlyArray<unknown>) => unknown)
       ? first
       : forwardFunction(at, parent, pointer)

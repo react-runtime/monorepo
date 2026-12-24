@@ -79,7 +79,7 @@ export const propsRef = <P extends object>(): Effect.Effect<
   never,
   ComponentProps<P>
 > =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the requirement named by the props it reads (ComponentProps<P>, a type alone), met at run time by the frame's handle (ComponentPropsHandle), which withComponentProviders provides each instance it makes, holding the props P the service declares
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the requirement named by the props it reads (ComponentProps<P>, a type alone), met at run time by the frame's handle (ComponentPropsHandle), which withComponentProviders provides each instance it makes, holding the props P the service declares
   Effect.gen(function* () {
     const handle = yield* ComponentPropsHandle
     return handle.refusal === undefined ? handle.ref : yield* Effect.die(new Error(handle.refusal))
@@ -90,7 +90,7 @@ export const propsRef = <P extends object>(): Effect.Effect<
  * what a test builds a service with, as no component draws it.
  */
 export const propsLayer = <P extends object>(props: P): Layer.Layer<ComponentProps<P>> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the handle meets the requirement ComponentProps<P> names, as withComponentProviders' does
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the handle meets the requirement ComponentProps<P> names, as withComponentProviders' does
   Layer.succeed(ComponentPropsHandle, propsHandle(props)) as unknown as Layer.Layer<
     ComponentProps<P>
   >

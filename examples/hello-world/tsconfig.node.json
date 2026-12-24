@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.node.json",
+  "extends": "@react-runtime/common-tsconfig/node.json",
   "compilerOptions": {
     "customConditions": ["react-runtime-source"],
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"

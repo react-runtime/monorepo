@@ -1,0 +1,39 @@
+{
+  // The checks every TypeScript project of the workspace takes: strict, and every check strict
+  // leaves out (@tsconfig/strictest's set), with the module syntax Node's type stripping and the
+  // bundlers read alike. node.json and browser.json add where the code runs. Two of
+  // @tsconfig/strictest's are left out: noImplicitReturns, since with the lint's no-useless-return
+  // and unicorn/no-useless-undefined a function returning a value on some paths could end no way
+  // all three accept (the lint leaves consistent-return out for the same reason); and
+  // noPropertyAccessFromIndexSignature, which put brackets on every CSS module's class, dataset key
+  // and environment variable (560 reads in the projects' first pass), where
+  // noUncheckedIndexedAccess already types each such value as possibly undefined.
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedSideEffectImports": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    // Type syntax alone, written as it runs: Node strips it, a bundler erases it, and an
+    // import of a type says so.
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "libReplacement": false,
+    "skipLibCheck": true,
+    "noEmit": true,
+    // Each type check keeps what it found in its .tsbuildinfo (every project names one in its own
+    // node_modules/.tmp) and checks again only what changed since, which also lets `tsc -b` count a
+    // project that writes nothing up to date; without it every project was checked whole at every
+    // run. A config that writes files, a published
+    // package's build, turns it off, so a dist/ deleted since is written again.
+    "incremental": true
+  }
+}

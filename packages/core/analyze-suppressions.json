@@ -1,0 +1,7 @@
+{
+  "src/modules/testing/testing.test.tsx": {
+    "workspace/immutable-data": {
+      "count": 1
+    }
+  }
+}

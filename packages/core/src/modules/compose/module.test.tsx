@@ -535,31 +535,31 @@ const OneTwoThree = pipe(
 
 /** CyclePong, as CyclePing reads it. */
 function pongRead(): Effect.Effect<Called> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service class is an Effect of its shape; its requirement is what the test hides from the types
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service class is an Effect of its shape; its requirement is what the test hides from the types
   return CyclePong as unknown as Effect.Effect<Called>
 }
 
 /** CyclePing, as CyclePong reads it. */
 function pingRead(): Effect.Effect<Called> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
   return CyclePing as unknown as Effect.Effect<Called>
 }
 
 /** CycleTwo, as CycleOne reads it. */
 function twoRead(): Effect.Effect<Called> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
   return CycleTwo as unknown as Effect.Effect<Called>
 }
 
 /** CycleThree, as CycleTwo reads it. */
 function threeRead(): Effect.Effect<Called> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
   return CycleThree as unknown as Effect.Effect<Called>
 }
 
 /** CycleOne, as CycleThree reads it. */
 function oneRead(): Effect.Effect<Called> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- as pongRead's
   return CycleOne as unknown as Effect.Effect<Called>
 }
 

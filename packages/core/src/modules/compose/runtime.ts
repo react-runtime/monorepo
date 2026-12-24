@@ -77,7 +77,7 @@ const RUNTIME = Reflect.getPrototypeOf(REACTIVITY)
  * fibers do (the registry runs its first part at once either way).
  */
 const forAtoms = <R>(services: Context.Context<R>): Context.Context<R> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the same services less the build's scope, memo map and yield setting, which no atom's Effect requires of them
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the same services less the build's scope, memo map and yield setting, which no atom's Effect requires of them
   Context.omit(
     Scope.Scope,
     Layer.CurrentMemoMap,
@@ -102,7 +102,7 @@ const field = (value: unknown): PropertyDescriptor => ({
 /** An atoms runtime of effect-atom's over `services`: its value them and the app's Reactivity. */
 const runtimeOver = <R>(services: Context.Context<R>): Atom.AtomRuntime<R> => {
   const given = forAtoms(services)
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- effect-atom's runtime prototype and the fields its factory sets on a runtime, its value the services
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- effect-atom's runtime prototype and the fields its factory sets on a runtime, its value the services
   return Object.create(RUNTIME, {
     keepAlive: field(false),
     lazy: field(true),
@@ -426,7 +426,7 @@ const boundSubscription = (bound: Bound, made: unknown): unknown => {
   const { scope } = bound
   if (scope === undefined || !Atom.isAtom(made) || !Atom.isWritable(made)) return made
   const { read, write } = made
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the atom as effect-atom made it, its read and write ours over its own
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the atom as effect-atom made it, its read and write ours over its own
   return Object.assign(Object.create(Reflect.getPrototypeOf(made)) as object, {
     ...made,
     read: (get: Atom.AtomContext): unknown => {
@@ -489,7 +489,7 @@ const effectsOf =
   (call: (...args: ReadonlyArray<unknown>) => unknown, bound?: Bound) =>
   (...args: ReadonlyArray<unknown>): unknown =>
     args.length === 0
-      ? // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a runtime's method called with nothing answers a function (the curried `fn<Arg>()`)
+      ? // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a runtime's method called with nothing answers a function (the curried `fn<Arg>()`)
         effectsOf(call() as (...args: ReadonlyArray<unknown>) => unknown, bound)
       : Effect.sync(() => noted(bound, call(...args)))
 
@@ -580,7 +580,7 @@ export const refusingRuntime = (key: string): ServiceRuntime => {
   )
   const refuse: Callable = (...args) => (args.length === 0 ? refuse : refusal)
   const names = [...ATOM_FUNCTIONS.map(([name]) => name), ...METHODS, "make", "family"]
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- every member a runtime has (serviceRuntime's), each refusing
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- every member a runtime has (serviceRuntime's), each refusing
   return Object.fromEntries(names.map((name) => [name, refuse])) as unknown as ServiceRuntime
 }
 
@@ -623,6 +623,6 @@ export const serviceRuntime = <R>(services: Context.Context<R>, bound?: Bound): 
     ["make", effectsOf(makeOver(runtime, bound), bound)] as const,
     ["family", family] as const,
   ]
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- effect-atom's runtime's methods and the Atom module's functions, typed by the ServiceRuntime generated from their declarations
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- effect-atom's runtime's methods and the Atom module's functions, typed by the ServiceRuntime generated from their declarations
   return Object.fromEntries(members) as unknown as ServiceRuntime
 }

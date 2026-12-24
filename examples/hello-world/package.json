@@ -7,7 +7,8 @@
     "dev": "vite",
     "typecheck": "tsc -b",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "pnpm run typecheck && pnpm run build"
   },
   "dependencies": {
     "@react-runtime/core": "workspace:*",
@@ -16,6 +17,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@react-runtime/common-tsconfig": "workspace:*",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

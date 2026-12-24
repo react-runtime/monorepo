@@ -1,6 +1,6 @@
 {
   // The tests, which Vitest runs in Node (the DOM's in jsdom), resolving imports as Vite does.
-  "extends": "../../tsconfig.base.browser.json",
+  "extends": "@react-runtime/common-tsconfig/browser.json",
   "compilerOptions": {
     "customConditions": ["react-runtime-source"],
     "jsx": "react-jsx",

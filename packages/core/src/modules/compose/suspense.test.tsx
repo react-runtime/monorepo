@@ -26,7 +26,7 @@ const SETTLED = 2000
  * (testing-library's render alone, its own act synchronous, left it on its fallback for good:
  * found in this file's first run, a bare Suspense around `use` the same).
  */
-const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // eslint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
+const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // oxlint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
 
 /** Where the service below tells it was built and closed: a test's recorder, provided above it. */
 class Lives extends Context.Service<

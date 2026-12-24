@@ -30,7 +30,7 @@ interface RefreshRuntime {
 // Library with it, imported after. Its path by a name, as TypeScript resolves an import's literal
 // path, and none is there for the plugin's virtual one.
 const RUNTIME = "/@react-refresh"
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the plugin's own runtime, typed by the calls above
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the plugin's own runtime, typed by the calls above
 const Refresh = (await import(/* @vite-ignore */ RUNTIME)) as RefreshRuntime
 Refresh.injectIntoGlobalHook(globalThis)
 const { act, cleanup, render, screen } = await import("@testing-library/react")
@@ -138,6 +138,7 @@ function Reader({
   readonly of: CounterModule["Counter"]
   readonly counted: CounterModule["Counted"]
 }): JSX.Element {
+  // oxlint-disable-next-line react-hooks/hooks -- older than the rule
   return <p>{`read ${of.useService(counted).label}`}</p>
 }
 

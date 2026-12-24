@@ -142,7 +142,7 @@ const rooted = (built: (label: string) => void, closed: (label: string) => void,
 )
 
 /** `draw` in an awaited act: what React and the frames schedule in its scope settled. */
-const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // eslint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
+const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // oxlint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
 
 /** The labels a recorder was called with, in order. */
 const labels = (recorder: ReturnType<typeof vi.fn<(label: string) => void>>) =>

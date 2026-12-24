@@ -58,7 +58,7 @@ const settled = async (): Promise<void> => {
  * `draw` in an awaited act: React 19 reveals a boundary's content once what it waited on settles
  * only when its render began in an act scope still awaited (compose/suspense.test.tsx).
  */
-const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // eslint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
+const inAct = async <T,>(draw: () => T): Promise<T> => act(async () => draw()) // oxlint-disable-line @typescript-eslint/require-await -- an async act is the point (above)
 
 /** What a boundary shows while its child waits. */
 const WAITING = <p>waiting</p>
@@ -83,7 +83,7 @@ function Throws(): ReactNode {
 const collect = async (times: number): Promise<void> => {
   if (times === 0) return
   setFlagsFromString("--expose-gc")
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the gc function --expose-gc defines on a new context's global
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the gc function --expose-gc defines on a new context's global
   const gc = runInNewContext("gc") as () => void
   gc()
   await new Promise<void>((resolve) => {

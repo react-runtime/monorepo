@@ -85,7 +85,7 @@ interface RefreshRuntime {
 // Attached to React before React DOM loads, which reads it as it starts: Testing Library, and
 // React DOM with it, imported after (compose/refresh.test.tsx does the same).
 const RUNTIME = "/@react-refresh"
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the plugin's own runtime, typed by the calls above
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the plugin's own runtime, typed by the calls above
 const Refresh = (await import(/* @vite-ignore */ RUNTIME)) as RefreshRuntime
 Refresh.injectIntoGlobalHook(globalThis)
 const { act, cleanup, fireEvent, render, screen } = await import("@testing-library/react")

@@ -1,6 +1,6 @@
 {
   // The rules, which ESLint (or a TypeScript 7 host) runs in Node.
-  "extends": "../../tsconfig.base.node.json",
+  "extends": "@react-runtime/common-tsconfig/node.json",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.src.tsbuildinfo"
   },

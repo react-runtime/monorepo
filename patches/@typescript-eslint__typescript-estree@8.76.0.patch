@@ -1,0 +1,185 @@
+diff --git a/dist/native/createNativeProjectService.js b/dist/native/createNativeProjectService.js
+index 1b276014e05ae08c787a771f45f515d464964044..dde9e6a0b1fdbf4f33f91db04f2a576bbbd3e842 100644
+--- a/dist/native/createNativeProjectService.js
++++ b/dist/native/createNativeProjectService.js
+@@ -22,7 +22,9 @@ function notFoundError(filePath) {
+ }
+ function isNativeProcessFailure(error) {
+     return (error instanceof Error &&
+-        /EBADF|EPIPE|Unexpected EOF while reading from child process/.test(error.message));
++        (/EBADF|EPIPE|Unexpected EOF while reading from child process/.test(error.message) ||
++            // A caller's transport (`api`) whose server went away.
++            error.code === 'ERR_NATIVE_SERVER_GONE'));
+ }
+ function toCompilerPath(filePath) {
+     return node_path_1.default
+@@ -30,7 +32,7 @@ function toCompilerPath(filePath) {
+         .replaceAll('\\', '/')
+         .replace(/^[A-Z]:\//, drive => drive.toLowerCase());
+ }
+-function createNativeProjectService(cwd = process.cwd(), runExternalCode = false) {
++function createNativeProjectService(cwd = process.cwd(), runExternalCode = false, nativeApi = undefined) {
+     const fileContexts = new Map();
+     const fileProjects = new Map();
+     const unverifiedFiles = new Map();
+@@ -40,7 +42,9 @@ function createNativeProjectService(cwd = process.cwd(), runExternalCode = false
+     let snapshot;
+     function startAPI() {
+         try {
+-            return new API({ cwd, runExternalCode });
++            return new API(nativeApi === undefined
++                ? { cwd, runExternalCode }
++                : nativeApi({ cwd, runExternalCode }));
+         }
+         catch (error) {
+             throw startupError(error);
+@@ -229,11 +233,12 @@ function clearNativeProjectService() {
+         service.close();
+     }
+ }
+-function getNativeProjectService(cwd, runExternalCode = false) {
+-    let service = nativeProjectServices.get(runExternalCode);
++function getNativeProjectService(cwd, runExternalCode = false, nativeApi = undefined) {
++    const key = nativeApi === undefined ? runExternalCode : `${String(runExternalCode)}:api`;
++    let service = nativeProjectServices.get(key);
+     if (!service) {
+-        service = createNativeProjectService(cwd, runExternalCode);
+-        nativeProjectServices.set(runExternalCode, service);
++        service = createNativeProjectService(cwd, runExternalCode, nativeApi);
++        nativeProjectServices.set(key, service);
+     }
+     return service;
+ }
+diff --git a/dist/native/nativeCheckerAdapter.js b/dist/native/nativeCheckerAdapter.js
+index 1ea8b80453055c7a4a4a489de3b2b5fe6fdde0ca..374897e5cef6c759380eae06baa031a17124466e 100644
+--- a/dist/native/nativeCheckerAdapter.js
++++ b/dist/native/nativeCheckerAdapter.js
+@@ -58,7 +58,6 @@ const UNSUPPORTED_CHECKER_MEMBERS = new Set([
+     'getNumberLiteralType',
+     'getPrivateIdentifierPropertyOfType',
+     'getPropertySymbolOfDestructuringAssignment',
+-    'getRootSymbols',
+     'getStringLiteralType',
+     'getSymbolOfExpando',
+     'getSymbolsOfParameterPropertyDeclaration',
+@@ -213,6 +212,14 @@ function createNativeChecker({ api, checker, nodeAdapter, typeAdapter, }) {
+             return apparentType;
+         },
+         getAwaitedType: type => wrapType(checker.getAwaitedType(unwrapType(type))),
++        // Classic's getPromisedTypeOfPromise, which TypeScript 7's API has not: the type a
++        // promise-like resolves to, else undefined (read through getAwaitedType, which unwraps
++        // nested promises too: the same answer to whether a type is a promise).
++        getPromisedTypeOfPromise: type => {
++            const native = unwrapType(type);
++            const awaited = checker.getAwaitedType(native);
++            return awaited && awaited.id !== native.id ? wrapType(awaited) : undefined;
++        },
+         // Only these types and tuples, which may be variadic, have base constraints.
+         getBaseConstraintOfType: type => tsutils.isTypeFlagSet(type, CONSTRAINED_FLAGS) ||
+             unwrapType(type).isTupleType()
+@@ -264,6 +271,8 @@ function createNativeChecker({ api, checker, nodeAdapter, typeAdapter, }) {
+         getDefaultFromTypeParameter: type => wrapType(checker.getDefaultFromTypeParameter(unwrapType(type))),
+         getESSymbolType: () => wrapType(checker.getESSymbolType()),
+         getExportsOfModule: symbol => checker.getExportsOfModule(unwrapSymbol(symbol)).map(toSymbol),
++        // In TypeScript 7's API since 7.1 (unsupported here before; baseline-js reads it).
++        getRootSymbols: symbol => checker.getRootSymbols(unwrapSymbol(symbol)).map(toSymbol),
+         getExportSpecifierLocalTargetSymbol: node => wrapSymbol(checker.getExportSpecifierLocalTargetSymbol(unwrapNode(node))),
+         getExportSymbolOfSymbol: symbol => wrapSymbol(checker.getExportSymbolOfSymbol(unwrapSymbol(symbol))),
+         getFalseType: () => getBooleanLiteralType(false),
+diff --git a/dist/native/nativeProgramAdapter.js b/dist/native/nativeProgramAdapter.js
+index 7418001200b19281b5f48e8552cbdefb7b2e27a5..35437f2e2b2e5271cd138238aa5e4025326c337a 100644
+--- a/dist/native/nativeProgramAdapter.js
++++ b/dist/native/nativeProgramAdapter.js
+@@ -3,6 +3,22 @@ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.createNativeProgram = createNativeProgram;
+ const nativeNodeAdapter_1 = require("./nativeNodeAdapter");
+ const throwOnUnsupportedMembers_1 = require("./throwOnUnsupportedMembers");
++const classicTs = require("typescript");
++// TypeScript 7 names a lib by its year once it is standardised (lib.es2026.error.d.ts) where
++// classic TypeScript still calls it esnext (lib.esnext.error.d.ts); classic consumers
++// (scope-manager's lib table) get the classic name of a lib classic has no file for.
++const CLASSIC_LIB_FILES = new Set(classicTs.libMap?.values() ?? []);
++function toClassicLibFile(file) {
++    const match = /^(.*\/)?lib\.es20\d\d\.(.+\.d\.[cm]?ts)$/.exec(file);
++    if (!match || CLASSIC_LIB_FILES.has(file.slice((match[1] ?? '').length))) {
++        return file;
++    }
++    const esnext = `lib.esnext.${match[2]}`;
++    return CLASSIC_LIB_FILES.has(esnext) ? `${match[1] ?? ''}${esnext}` : file;
++}
++function toClassicCompilerOptions(options) {
++    return options.lib ? { ...options, lib: options.lib.map(toClassicLibFile) } : options;
++}
+ const UNSUPPORTED_PROGRAM_MEMBERS = new Set([
+     'emit',
+     'getIdentifierCount',
+@@ -28,7 +44,7 @@ function createNativeProgram({ checker, nodeAdapter, project, }) {
+             .filter((diagnostic) => diagnostic.file != null);
+     }
+     const nativeProgram = {
+-        getCompilerOptions: () => program.getCompilerOptions(),
++        getCompilerOptions: () => toClassicCompilerOptions(program.getCompilerOptions()),
+         getConfigFileParsingDiagnostics: () => program.getConfigFileParsingDiagnostics().map(wrapDiagnostic),
+         getCurrentDirectory: () => program.getCurrentDirectory(),
+         getDeclarationDiagnostics: file => locatedDiagnosticsFor(program.getDeclarationDiagnostics, file),
+diff --git a/dist/native/nativeTypeAdapter.js b/dist/native/nativeTypeAdapter.js
+index 4c8039ce4f1b042249fe2a72d84b7062f848ab50..2df7644956dfaa0ef855bef69564cea23a5e70a1 100644
+--- a/dist/native/nativeTypeAdapter.js
++++ b/dist/native/nativeTypeAdapter.js
+@@ -475,6 +475,12 @@ function createNativeTypeAdapter({ checker, nodeAdapter, project, }) {
+         typeParameters: signature => wrapTypeList(signature.getTypeParameters()),
+     };
+     const { unwrap: unwrapType, wrap: wrapType } = createWrapper(classicTypeProperties, typeMethods, {
++        // Only a type reference has a target, as on classic types: `'target' in type` is how
++        // plugins (eslint-plugin-functional) tell one apart.
++        target: type => type.isTypeReference(),
++        // Only a unique symbol's type has an escapedName, as on classic types (baseline-js
++        // tells one apart by `'escapedName' in type`).
++        escapedName: type => (type.flags & TypeFlags.UniqueESSymbol) !== 0,
+         type: type => type.isIndexType() || type.isStringMappingType(),
+         typeParameter: type => type.isMappedType(),
+         value: type => type.isLiteralType(),
+diff --git a/dist/native/parseAndGenerateNativeServices.js b/dist/native/parseAndGenerateNativeServices.js
+index 45d964da4ae88d18b54c3c2ad8e8cb6ca09c2190..dec2e0b2bac71b18fe2c8df64979de7e017acf26 100644
+--- a/dist/native/parseAndGenerateNativeServices.js
++++ b/dist/native/parseAndGenerateNativeServices.js
+@@ -132,7 +132,7 @@ function getAdapters(context) {
+     return adapters;
+ }
+ function parseAndGenerateNativeServices(parseSettings) {
+-    const context = (0, createNativeProjectService_1.getNativeProjectService)(parseSettings.tsconfigRootDir, parseSettings.runExternalCode).openFile(parseSettings.filePath, parseSettings.codeFullText);
++    const context = (0, createNativeProjectService_1.getNativeProjectService)(parseSettings.tsconfigRootDir, parseSettings.runExternalCode, parseSettings.nativeApi).openFile(parseSettings.filePath, parseSettings.codeFullText);
+     currentAdapters = getAdapters(context);
+     const { prefetch, prefetchedSourceFiles, program } = currentAdapters;
+     const sourceFile = nodeAdapter.wrapNode(context.sourceFile);
+diff --git a/dist/parseSettings/createParseSettings.js b/dist/parseSettings/createParseSettings.js
+index e5e228b6cac8f8022c4f540d47153582a33f154e..238921da08681098e6eb152b7844b71deb43b4d1 100644
+--- a/dist/parseSettings/createParseSettings.js
++++ b/dist/parseSettings/createParseSettings.js
+@@ -72,7 +72,7 @@ const JSDocParsingMode = {
+ function createParseSettings(code, tsestreeOptions = {}) {
+     const codeFullText = enforceCodeString(code);
+     const singleRun = (0, inferSingleRun_1.inferSingleRun)(tsestreeOptions);
+-    const { backend, fallbackReason, runExternalCode } = resolveBackend(tsestreeOptions);
++    const { backend, fallbackReason, runExternalCode, api } = resolveBackend(tsestreeOptions);
+     const tsconfigRootDir = (() => {
+         if (tsestreeOptions.tsconfigRootDir == null) {
+             const inferredTsconfigRootDir = (0, candidateTSConfigRootDirs_1.getInferredTSConfigRootDir)();
+@@ -158,6 +158,9 @@ function createParseSettings(code, tsestreeOptions = {}) {
+             })
+             : undefined,
+         runExternalCode,
++        // The native backend's API options from its caller (`EXPERIMENTAL_backend.api`, given
++        // `{ cwd, runExternalCode }`), else its own server started.
++        nativeApi: api,
+         setExternalModuleIndicator: tsestreeOptions.sourceType === 'module' ||
+             (tsestreeOptions.sourceType == null && extension === ts.Extension.Mjs) ||
+             (tsestreeOptions.sourceType == null && extension === ts.Extension.Mts)
+@@ -281,6 +284,7 @@ function resolveBackend(tsestreeOptions) {
+         return {
+             backend,
+             runExternalCode: backendOptions?.runExternalCode === true,
++            api: typeof backendOptions?.api === 'function' ? backendOptions.api : undefined,
+         };
+     }
+     if (fromEnvironment) {

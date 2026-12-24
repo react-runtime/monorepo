@@ -1,6 +1,6 @@
 {
   // The package's sources, as a browser runs them. Their tests are tsconfig.test.json's.
-  "extends": "../../tsconfig.base.browser.json",
+  "extends": "@react-runtime/common-tsconfig/browser.json",
   "compilerOptions": {
     // Its own `#/` imports (package.json) resolve to src/ under the `react-runtime-source`
     // condition; the published dist/ resolves them to dist/.

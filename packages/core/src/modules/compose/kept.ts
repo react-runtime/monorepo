@@ -52,7 +52,7 @@ export const withBound = <A>(shape: A, bound: Bound): A => {
 const boundOfShape = (shape: object): Bound | undefined => {
   const bound: unknown = Reflect.get(shape, BOUND)
   return typeof bound === "object" && bound !== null && "made" in bound
-    ? // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what withBound put there
+    ? // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what withBound put there
       (bound as Bound)
     : undefined
 }
@@ -209,7 +209,7 @@ const keeperOf = (owner: string) => {
           },
         }
       : {}
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an atom over the atom's own prototype, with its fields and the read, write and refresh above, as effect-atom's combinators copy one
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- an atom over the atom's own prototype, with its fields and the read, write and refresh above, as effect-atom's combinators copy one
     return Object.assign(Object.create(Reflect.getPrototypeOf(atom)) as object, {
       ...fieldsOf(atom),
       keepAlive: false,
@@ -231,7 +231,7 @@ const keeperOf = (owner: string) => {
   const keptValue = (name: string, value: unknown): unknown => {
     if (Atom.isAtom(value)) return keep(value)
     if (typeof value !== "function" || Reflect.has(value, RELEASED)) return value
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a function of the shape, called as written
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a function of the shape, called as written
     const fn = value as (...args: ReadonlyArray<unknown>) => unknown
     if (isClass(fn)) return value
     return function keptCall(this: unknown, ...args: ReadonlyArray<unknown>): unknown {
@@ -286,7 +286,7 @@ export const keptShape = <A>(shape: A, owner: string): Effect.Effect<A, never, S
         if (bound !== undefined) warnReadAfter(bound, registries, names)
       }),
     )
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the same shape, each atom in it one reading the atom it was and keeping it
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the same shape, each atom in it one reading the atom it was and keeping it
     return Object.fromEntries(
       Object.entries(shape).map(([key, value]) => [key, keptValue(key, value)]),
     ) as A

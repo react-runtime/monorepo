@@ -90,7 +90,7 @@ const seed = (registry: AtomRegistry.AtomRegistry, seeds: ReadonlyArray<Seed>): 
       )
     // effect-atom's registry seeds its initial values so (AtomRegistry.make); the type it declares
     // for a node leaves out the run skipped.
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the registry's node as the registry itself seeds it
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the registry's node as the registry itself seeds it
     ;(node as unknown as Seedable).setInitialValue(value, options?.skipInitialRun)
     MutableRef.set(applied, true)
   })

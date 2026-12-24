@@ -116,11 +116,11 @@ const pageShown = (paged: object, handed: object): string =>
 
 /** A composition the order breaks, drawn with the props it takes: its type, which refuses the draw, set aside. */
 const drawnAs = <P extends object>(component: unknown): ComponentType<P> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- refused by type, drawn for what it does
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- refused by type, drawn for what it does
   component as ComponentType<P>
 
 /** The nearest composition's instance of Paged: these compositions' types the order breaks. */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the package's hook reading the nearest composition, typed for Paged alone
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the package's hook reading the nearest composition, typed for Paged alone
 const useNearestPaged = createServiceHook() as unknown as (service: typeof Paged) => object
 
 /** A view reading its nearest frame's service, for compositions whose types the order breaks. */

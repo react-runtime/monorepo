@@ -37,7 +37,7 @@ const presenceOf = <S extends ServiceTag>(
   read: Context.Service.Shape<typeof OptionalReader>,
   service: S,
 ): Atom.Atom<Option.Option<Context.Service.Shape<S>>> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the tree's atom of `service`'s instance under its key, an Option as the tree sets it
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the tree's atom of `service`'s instance under its key, an Option as the tree sets it
   read(service) as Atom.Atom<Option.Option<Context.Service.Shape<S>>>
 
 /** `service`'s instance as a build the tree does not follow reads it once, an Option. */
@@ -47,12 +47,12 @@ const onceRead = <S extends ServiceTag>(
   Effect.flatMap(Effect.serviceOption(Subscriber), (subscriber) => {
     const read = Option.flatMap(subscriber, (subscribe) => subscribe(service, true))
     if (Option.isNone(read))
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- `service`'s instance, its key's: what the context holds under it
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- `service`'s instance, its key's: what the context holds under it
       return Effect.serviceOption(service as unknown as Context.Key<S, Context.Service.Shape<S>>)
     return Effect.succeed(
       read.value === ABSENT
         ? Option.none()
-        : // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the tree's instance of `service`, read under its key
+        : // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the tree's instance of `service`, read under its key
           Option.some(read.value as Context.Service.Shape<S>),
     )
   })

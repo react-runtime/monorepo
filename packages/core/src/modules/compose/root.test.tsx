@@ -177,7 +177,7 @@ const OverLocalAtRoot = pipe(
 )
 
 /** OverLocalAtRoot's hook, its composition refused by type (above, never under TypeScript 7). */
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the composition the types refuse, read to pin the run time's refusal
+// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the composition the types refuse, read to pin the run time's refusal
 const overLocalHook = OverLocalAtRoot as unknown as {
   readonly useService: (service: typeof ReadsOverLocal) => { readonly over: boolean }
 }

@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.browser.json",
+  "extends": "@react-runtime/common-tsconfig/browser.json",
   "compilerOptions": {
     "jsx": "react-jsx",
     // In this workspace, @react-runtime/core resolves to its sources (no build needed).

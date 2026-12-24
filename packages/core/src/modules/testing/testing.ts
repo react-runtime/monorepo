@@ -370,7 +370,7 @@ const onDemand = ({ buildable, outer, scope, around, shared }: Builder): Buildin
         Subscriber,
         subscribe,
       )
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, its requirements met by the context made so far, the outer one's and the others made on demand, or its build fails, naming one
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a service's layer, its requirements met by the context made so far, the outer one's and the others made on demand, or its build fails, naming one
       const layer = around(service.layer as Layer.Layer<unknown>, service)
       const context = Effect.runSync(
         (shared === undefined || shared.fresh.has(service.key)
@@ -466,7 +466,7 @@ const drawnAlone =
     const offTree = offTreeOf(component)
     // Each component named off-tree as the story draws it in its place: made once a story.
     const twins = offTree.components.map(offTreeTwin)
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the component drawn with its caller's props, which its type takes
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the component drawn with its caller's props, which its type takes
     const drawn = component as unknown as ComponentType<object>
     function Standalone(given: CallerProps<C>): JSX.Element {
       return createElement(
@@ -475,7 +475,7 @@ const drawnAlone =
         createElement(OffTreeNodes, {
           components: offTree.components,
           twins,
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the caller's props of the component, which its type takes
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the caller's props of the component, which its type takes
           caller: given as object,
           component: drawn,
         }),

@@ -1,0 +1,27 @@
+# Node and pnpm as every job installs them: the repository's versions read into the job's
+# environment (versions.env, which the images are built with), Node at its NODE_VERSION, and pnpm
+# at the root package.json's packageManager (scripts/check_versions.py holds it to versions.env),
+# with pnpm's store kept between runs: under the lockfile's digest, the newest earlier store
+# restored when the lockfile changed, and the runner's architecture (some packages, @effect/tsgo's
+# build and workerd, install one platform's files).
+name: node
+description: Node at versions.env's NODE_VERSION and pnpm at the root's packageManager, its store cached
+runs:
+  using: composite
+  steps:
+    - name: The repository's versions (versions.env)
+      shell: bash
+      run: grep -E '^[A-Z_]+=' versions.env >> "$GITHUB_ENV"
+    - uses: pnpm/action-setup@v4
+    - uses: actions/setup-node@v5
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+    - name: pnpm's store
+      id: store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v6
+      with:
+        path: ${{ steps.store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-${{ runner.arch }}-

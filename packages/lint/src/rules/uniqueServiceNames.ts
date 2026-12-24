@@ -122,7 +122,7 @@ export const uniqueServiceNames = (
       one.file.getLineAndCharacterOfPosition(one.identifier.getStart(one.file)).line + 1,
     )}`
 
-  // eslint-disable-next-line @typescript-eslint/require-await -- every judge answers a promise
+  // oxlint-disable-next-line @typescript-eslint/require-await -- every judge answers a promise
   return async (file) => {
     const own = defined(file)
     const folder = own.length === 0 ? undefined : packageFolderOf(file.fileName)
