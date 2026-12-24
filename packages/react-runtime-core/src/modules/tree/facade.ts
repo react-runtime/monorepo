@@ -31,8 +31,9 @@ export const isPlain = (value: unknown): value is Readonly<Record<string, unknow
 }
 
 /** Whether a function is a class, which a shape hands on as it is (a wrapper could not be `new`ed). */
-export const isClass = (value: (...args: ReadonlyArray<unknown>) => unknown): boolean =>
+export const isClass = (value: unknown): boolean =>
   // The platform's Function (Effect's module is `Function` here).
+  typeof value === "function" &&
   /^class[\s{]/u.test(globalThis.Function.prototype.toString.call(value))
 
 /** Whether `value` is a facade (facadeOf). */
@@ -121,11 +122,9 @@ const forwardFunction = (at: Path, parent: Path, pointer: Pointer): unknown => {
 /** The facade of `first`, a value at `at` of the first implementation's shape, under `parent`. */
 const facadeOfValue = (first: unknown, at: Path, parent: Path, pointer: Pointer): unknown => {
   if (Atom.isAtom(first)) return forwardAtom(first, at, pointer)
+  // a function of the shape, told apart from a class by its source
   if (typeof first === "function")
-    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a function of the shape, told apart from a class by its source
-    return isClass(first as (...args: ReadonlyArray<unknown>) => unknown)
-      ? first
-      : forwardFunction(at, parent, pointer)
+    return isClass(first) ? first : forwardFunction(at, parent, pointer)
   return isPlain(first) ? facadeOfObject(first, at, pointer) : undefined
 }
 

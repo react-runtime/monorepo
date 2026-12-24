@@ -1902,8 +1902,9 @@ const treeOf = (
           ? Option.some(heldIn(rootServices, watch.key))
           : Option.none()
     const next = Option.map(instance, (one) => standInFor(watch, one))
-    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the presence atom's value: an Option, as it was set
-    const now = watch.presence.pointer.current() as Option.Option<unknown>
+    // the presence atom's value: an Option, as it was set (none were it anything else)
+    const held: unknown = watch.presence.pointer.current()
+    const now = Option.isOption(held) ? held : Option.none()
     const same = Option.isNone(now)
       ? Option.isNone(next)
       : Option.isSome(next) && next.value === now.value
@@ -2526,26 +2527,16 @@ const treeOf = (
     <I, S>(tag: Context.Key<I, S>): Option.Option<S> =>
       // The nearest node holding it, else the root's: walked up only as far as it is found.
       Option.match(nodeOf(id), {
-        onNone: () =>
-          // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the root's services carry no type: whether they hold `tag` is known only at run time, and checked here
-          Context.getOption(rootNow() as Context.Context<I>, tag),
+        onNone: () => Context.getOption(rootNow(), tag),
         onSome: (node) =>
-          Option.orElse(
-            // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
-            Context.getOption(node.services as Context.Context<I>, tag),
-            () => findFrom(node.parent)(tag),
-          ),
+          Option.orElse(Context.getOption(node.services, tag), () => findFrom(node.parent)(tag)),
       })
 
   const findAbove =
     (id: string) =>
     <I, S>(tag: Context.Key<I, S>): Option.Option<S> =>
       Option.flatMap(nodeOf(id), (node) =>
-        Option.orElse(
-          // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
-          Context.getOption(node.services as Context.Context<I>, tag),
-          () => findAbove(node.parent)(tag),
-        ),
+        Option.orElse(Context.getOption(node.services, tag), () => findAbove(node.parent)(tag)),
       )
 
   const registerJoin = (parent: string, label: string): string => {
@@ -2686,11 +2677,7 @@ const treeOf = (
                 onSome: (node) => [node, ...within(node.parent)],
               })
         return within(from).reduce<Option.Option<S>>(
-          (nearest, node) =>
-            Option.orElse(nearest, () =>
-              // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a node's services carry no type: which one holds `tag` is known only at run time, and checked here
-              Context.getOption(node.services as Context.Context<I>, tag),
-            ),
+          (nearest, node) => Option.orElse(nearest, () => Context.getOption(node.services, tag)),
           Option.none(),
         )
       },

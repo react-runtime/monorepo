@@ -51,11 +51,18 @@ export const withBound = <A>(shape: A, bound: Bound): A => {
 /** The binding a shape carries, if the instance that made it was bound (withBound). */
 const boundOfShape = (shape: object): Bound | undefined => {
   const bound: unknown = Reflect.get(shape, BOUND)
-  return typeof bound === "object" && bound !== null && "made" in bound
-    ? // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- what withBound put there
-      (bound as Bound)
-    : undefined
+  return isBound(bound) ? bound : undefined
 }
+
+/** Whether `value` is a binding, as withBound puts one on a shape: its key and the atoms it made. */
+const isBound = (value: unknown): value is Bound =>
+  typeof value === "object" &&
+  value !== null &&
+  "key" in value &&
+  typeof value.key === "string" &&
+  "made" in value &&
+  typeof value.made === "object" &&
+  value.made !== null
 
 /** A registry's node, as effect-atom's registry hands it out (getNodes). */
 type Node =
@@ -230,10 +237,9 @@ const keeperOf = (owner: string) => {
    */
   const keptValue = (name: string, value: unknown): unknown => {
     if (Atom.isAtom(value)) return keep(value)
-    if (typeof value !== "function" || Reflect.has(value, RELEASED)) return value
-    // oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a function of the shape, called as written
-    const fn = value as (...args: ReadonlyArray<unknown>) => unknown
-    if (isClass(fn)) return value
+    if (typeof value !== "function" || Reflect.has(value, RELEASED) || isClass(value)) return value
+    // a function of the shape, called as written
+    const fn = value
     return function keptCall(this: unknown, ...args: ReadonlyArray<unknown>): unknown {
       const made: unknown = Reflect.apply(fn, this, args)
       if (!Atom.isAtom(made)) return made

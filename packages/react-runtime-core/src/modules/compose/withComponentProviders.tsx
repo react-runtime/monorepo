@@ -1749,72 +1749,7 @@ type DeclarationProps<FormProps, Caller, Own> = FormProps &
  * several arguments takes the services form's, the last of the
  * forms that many arguments fit. TypeScript 6, the editor's, prints the last of four alone too.
  */
-export interface WithComponentProviders {
-  /**
-   * `withComponentProviders(({ configure }, props) => [A, configure(B, { debug: props.verbose })])`: a function
-   * declaring them with options, handed the caller's props; a tuple of services, or one,
-   * `withComponentProviders(({ configure }, props) => configure(A, { disposeAfter: props.keep }))`.
-   * One overload for both: past three, TypeScript prints only the last overload's refusal, which
-   * would hide a services argument's.
-   */
-  <
-    const D extends LayeredService | ReadonlyArray<LayeredService>,
-    FormProps = unknown,
-    Caller extends object = object,
-    Own extends object = never,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    declare: (
-      api: ComponentProvidersApi,
-      props: DeclarationProps<FormProps, Caller, Own>,
-    ) => D & ComponentDeclares<NoInfer<D>, NoInfer<T>>,
-  ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U>
-  /** `withComponentProviders([A, B])`: a tuple of services. */
-  <
-    const E extends ReadonlyArray<LayeredService>,
-    Caller extends object = object,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    services: E &
-      ServicesOnly<NoInfer<E>> &
-      ReadsChecked<NoInfer<E>, NoInfer<T>, "withComponentProviders">,
-  ): ProvidersHoc<E, Caller, T, unknown, never, U>
-  /** `withComponentProviders(A, B)`: any number of services. */
-  <
-    const E extends ReadonlyArray<LayeredService>,
-    Caller extends object = object,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    ...services: E &
-      ServicesOnly<NoInfer<E>> &
-      ReadsChecked<NoInfer<E>, NoInfer<T>, "withComponentProviders">
-  ): ProvidersHoc<E, Caller, T, unknown, never, U>
-  /**
-   * The refusal of a call of one argument that no form above takes (DiagnosedForm): last, as
-   * TypeScript 7 prints the last overload's refusal alone, so a function form's says what its
-   * services read unprovided, not the services form's "not assignable to type 'readonly
-   * LayeredService[]'". Never chosen for a call one of them takes.
-   */
-  <
-    const D extends LayeredService | ReadonlyArray<LayeredService>,
-    const E extends LayeredService | ReadonlyArray<LayeredService>,
-    FormProps = unknown,
-    Caller extends object = object,
-    Own extends object = never,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    form: DiagnosedForm<
-      ComponentProvidersApi,
-      DeclarationProps<FormProps, Caller, Own>,
-      D & ComponentDeclares<NoInfer<D>, NoInfer<T>>,
-      E & ComponentDeclares<NoInfer<E>, NoInfer<T>>
-    >,
-  ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U>
-}
+export type WithComponentProviders = typeof withComponentProviders
 
 /**
  * One argument as either form takes it, for the last overload's refusal alone: the function form
@@ -2097,63 +2032,61 @@ export const configure: ConfigureEntry = (service, options) => {
  * options as withComponentProviders' does: `withRootProviders(({ configure }) => [A, configure(B, {
  * keepAlive: true })])`.
  */
-export interface WithRootProviders {
-  /**
-   * `withRootProviders(({ configure }, props) => [A, configure(B, { keepAlive: true })])`: a
-   * function declaring them with their root options, handed the caller's props; a tuple, or one
-   * (`withRootProviders(({ configure }) => configure(A, { keepAlive: true }))`), in one overload as
-   * withComponentProviders' is.
-   */
-  <
-    const D extends LayeredService | ReadonlyArray<LayeredService>,
-    FormProps = unknown,
-    Caller extends object = object,
-    Own extends object = never,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    declare: (
-      api: RootProvidersApi,
-      props: DeclarationProps<FormProps, Caller, Own>,
-    ) => D & RootDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D>,
-  ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withRootProviders">
-  <
-    const E extends ReadonlyArray<LayeredService>,
-    Caller extends object = object,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withRootProviders">,
-  ): ProvidersHoc<E, Caller, T, unknown, never, U, "withRootProviders">
-  <
-    const E extends ReadonlyArray<LayeredService>,
-    Caller extends object = object,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    ...services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withRootProviders">
-  ): ProvidersHoc<E, Caller, T, unknown, never, U, "withRootProviders">
-  /** The refusal of a call of one argument no form above takes, as withComponentProviders' last. */
-  <
-    const D extends LayeredService | ReadonlyArray<LayeredService>,
-    const E extends LayeredService | ReadonlyArray<LayeredService>,
-    FormProps = unknown,
-    Caller extends object = object,
-    Own extends object = never,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    form: DiagnosedForm<
-      RootProvidersApi,
-      DeclarationProps<FormProps, Caller, Own>,
-      D & RootDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D>,
-      E & RootDeclares<NoInfer<E>, NoInfer<T>>
-    >,
-  ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withRootProviders">
-}
+export type WithRootProviders = typeof withRootProviders
 
-// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for both forms, which WithRootProviders types
-export const withRootProviders = ((...args: ReadonlyArray<unknown>) => {
+/**
+ * `withRootProviders(({ configure }, props) => [A, configure(B, { keepAlive: true })])`: a
+ * function declaring them with their root options, handed the caller's props; a tuple, or one
+ * (`withRootProviders(({ configure }) => configure(A, { keepAlive: true }))`), in one overload as
+ * withComponentProviders' is.
+ */
+export function withRootProviders<
+  const D extends LayeredService | ReadonlyArray<LayeredService>,
+  FormProps = unknown,
+  Caller extends object = object,
+  Own extends object = never,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  declare: (
+    api: RootProvidersApi,
+    props: DeclarationProps<FormProps, Caller, Own>,
+  ) => D & RootDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D>,
+): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withRootProviders">
+export function withRootProviders<
+  const E extends ReadonlyArray<LayeredService>,
+  Caller extends object = object,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withRootProviders">,
+): ProvidersHoc<E, Caller, T, unknown, never, U, "withRootProviders">
+export function withRootProviders<
+  const E extends ReadonlyArray<LayeredService>,
+  Caller extends object = object,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  ...services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withRootProviders">
+): ProvidersHoc<E, Caller, T, unknown, never, U, "withRootProviders">
+/** The refusal of a call of one argument no form above takes, as withComponentProviders' last. */
+export function withRootProviders<
+  const D extends LayeredService | ReadonlyArray<LayeredService>,
+  const E extends LayeredService | ReadonlyArray<LayeredService>,
+  FormProps = unknown,
+  Caller extends object = object,
+  Own extends object = never,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  form: DiagnosedForm<
+    RootProvidersApi,
+    DeclarationProps<FormProps, Caller, Own>,
+    D & RootDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D>,
+    E & RootDeclares<NoInfer<E>, NoInfer<T>>
+  >,
+): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withRootProviders">
+export function withRootProviders(...args: ReadonlyArray<unknown>): unknown {
   // withComponentProviders' provisions, every one made at the root with its options, and what each
   // carries, walked down.
   const provisions = provisionsOf(args, "withRootProviders")
@@ -2165,7 +2098,7 @@ export const withRootProviders = ((...args: ReadonlyArray<unknown>) => {
   // withComponentProviders' step; named for React's tools as written.
   return (View: object) =>
     extended("withRootProviders", View, providersStep(rooted, isDeclaration(args[0])))
-}) as WithRootProviders
+}
 
 /**
  * withModuleProviders: shared services (Service) scoped to the component's subtree,
@@ -2183,61 +2116,59 @@ export const withRootProviders = ((...args: ReadonlyArray<unknown>) => {
  * service); across components the closer wins, a component's own declaration over an ancestor's
  * instance, module-scoped or root-scoped.
  */
-export interface WithModuleProviders {
-  /**
-   * `withModuleProviders(({ configure }, props) => [A, configure(B, { eager: true, disposeAfter:
-   * 5000 })])`: a function declaring them with their options, handed the caller's props.
-   */
-  <
-    const D extends LayeredService | ReadonlyArray<LayeredService>,
-    FormProps = unknown,
-    Caller extends object = object,
-    Own extends object = never,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    declare: (
-      api: ModuleProvidersApi,
-      props: DeclarationProps<FormProps, Caller, Own>,
-    ) => D & ModuleDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D, "withModuleProviders">,
-  ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withModuleProviders">
-  <
-    const E extends ReadonlyArray<LayeredService>,
-    Caller extends object = object,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withModuleProviders">,
-  ): ProvidersHoc<E, Caller, T, unknown, never, U, "withModuleProviders">
-  <
-    const E extends ReadonlyArray<LayeredService>,
-    Caller extends object = object,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    ...services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withModuleProviders">
-  ): ProvidersHoc<E, Caller, T, unknown, never, U, "withModuleProviders">
-  /** The refusal of a call of one argument no form above takes, as withRootProviders' last. */
-  <
-    const D extends LayeredService | ReadonlyArray<LayeredService>,
-    const E extends LayeredService | ReadonlyArray<LayeredService>,
-    FormProps = unknown,
-    Caller extends object = object,
-    Own extends object = never,
-    T = Unprovided,
-    U = UnknownAbove,
-  >(
-    form: DiagnosedForm<
-      ModuleProvidersApi,
-      DeclarationProps<FormProps, Caller, Own>,
-      D & ModuleDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D, "withModuleProviders">,
-      E & ModuleDeclares<NoInfer<E>, NoInfer<T>>
-    >,
-  ): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withModuleProviders">
-}
+export type WithModuleProviders = typeof withModuleProviders
 
-// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for both forms, which WithModuleProviders types
-export const withModuleProviders = ((...args: ReadonlyArray<unknown>) => {
+/**
+ * `withModuleProviders(({ configure }, props) => [A, configure(B, { eager: true, disposeAfter:
+ * 5000 })])`: a function declaring them with their options, handed the caller's props.
+ */
+export function withModuleProviders<
+  const D extends LayeredService | ReadonlyArray<LayeredService>,
+  FormProps = unknown,
+  Caller extends object = object,
+  Own extends object = never,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  declare: (
+    api: ModuleProvidersApi,
+    props: DeclarationProps<FormProps, Caller, Own>,
+  ) => D & ModuleDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D, "withModuleProviders">,
+): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withModuleProviders">
+export function withModuleProviders<
+  const E extends ReadonlyArray<LayeredService>,
+  Caller extends object = object,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withModuleProviders">,
+): ProvidersHoc<E, Caller, T, unknown, never, U, "withModuleProviders">
+export function withModuleProviders<
+  const E extends ReadonlyArray<LayeredService>,
+  Caller extends object = object,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  ...services: E & RootReadables<E> & ReadsChecked<NoInfer<E>, NoInfer<T>, "withModuleProviders">
+): ProvidersHoc<E, Caller, T, unknown, never, U, "withModuleProviders">
+/** The refusal of a call of one argument no form above takes, as withRootProviders' last. */
+export function withModuleProviders<
+  const D extends LayeredService | ReadonlyArray<LayeredService>,
+  const E extends LayeredService | ReadonlyArray<LayeredService>,
+  FormProps = unknown,
+  Caller extends object = object,
+  Own extends object = never,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  form: DiagnosedForm<
+    ModuleProvidersApi,
+    DeclarationProps<FormProps, Caller, Own>,
+    D & ModuleDeclares<NoInfer<D>, NoInfer<T>> & SameLists<D, "withModuleProviders">,
+    E & ModuleDeclares<NoInfer<E>, NoInfer<T>>
+  >,
+): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U, "withModuleProviders">
+export function withModuleProviders(...args: ReadonlyArray<unknown>): unknown {
   const provisions = provisionsOf(args, "withModuleProviders")
   // Its services module-scoped, what they carry (their providers) declared for the app.
   const scoped = (caller: object): ReadonlyArray<Provisioned> => {
@@ -2261,10 +2192,73 @@ export const withModuleProviders = ((...args: ReadonlyArray<unknown>) => {
     noteProviders(component, provisions)
     return component
   }
-}) as WithModuleProviders
+}
 
-// oxlint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- one implementation for the three forms, which WithComponentProviders types
-export const withComponentProviders = ((...args: ReadonlyArray<unknown>) => {
+/**
+ * `withComponentProviders(({ configure }, props) => [A, configure(B, { debug: props.verbose })])`: a function
+ * declaring them with options, handed the caller's props; a tuple of services, or one,
+ * `withComponentProviders(({ configure }, props) => configure(A, { disposeAfter: props.keep }))`.
+ * One overload for both: past three, TypeScript prints only the last overload's refusal, which
+ * would hide a services argument's.
+ */
+export function withComponentProviders<
+  const D extends LayeredService | ReadonlyArray<LayeredService>,
+  FormProps = unknown,
+  Caller extends object = object,
+  Own extends object = never,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  declare: (
+    api: ComponentProvidersApi,
+    props: DeclarationProps<FormProps, Caller, Own>,
+  ) => D & ComponentDeclares<NoInfer<D>, NoInfer<T>>,
+): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U>
+/** `withComponentProviders([A, B])`: a tuple of services. */
+export function withComponentProviders<
+  const E extends ReadonlyArray<LayeredService>,
+  Caller extends object = object,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  services: E &
+    ServicesOnly<NoInfer<E>> &
+    ReadsChecked<NoInfer<E>, NoInfer<T>, "withComponentProviders">,
+): ProvidersHoc<E, Caller, T, unknown, never, U>
+/** `withComponentProviders(A, B)`: any number of services. */
+export function withComponentProviders<
+  const E extends ReadonlyArray<LayeredService>,
+  Caller extends object = object,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  ...services: E &
+    ServicesOnly<NoInfer<E>> &
+    ReadsChecked<NoInfer<E>, NoInfer<T>, "withComponentProviders">
+): ProvidersHoc<E, Caller, T, unknown, never, U>
+/**
+ * The refusal of a call of one argument that no form above takes (DiagnosedForm): last, as
+ * TypeScript 7 prints the last overload's refusal alone, so a function form's says what its
+ * services read unprovided, not the services form's "not assignable to type 'readonly
+ * LayeredService[]'". Never chosen for a call one of them takes.
+ */
+export function withComponentProviders<
+  const D extends LayeredService | ReadonlyArray<LayeredService>,
+  const E extends LayeredService | ReadonlyArray<LayeredService>,
+  FormProps = unknown,
+  Caller extends object = object,
+  Own extends object = never,
+  T = Unprovided,
+  U = UnknownAbove,
+>(
+  form: DiagnosedForm<
+    ComponentProvidersApi,
+    DeclarationProps<FormProps, Caller, Own>,
+    D & ComponentDeclares<NoInfer<D>, NoInfer<T>>,
+    E & ComponentDeclares<NoInfer<E>, NoInfer<T>>
+  >,
+): ProvidersHoc<Listed<D>, Caller, T, FormProps, Own, U>
+export function withComponentProviders(...args: ReadonlyArray<unknown>): unknown {
   const provisions = provisionsOf(args, "withComponentProviders")
   // Its services made for each instance, what they carry (their providers) declared for the app,
   // as withRootProviders and withModuleProviders declare it (one factory making every service, so
@@ -2289,7 +2283,7 @@ export const withComponentProviders = ((...args: ReadonlyArray<unknown>) => {
     noteProviders(component, provisions)
     return component
   }
-}) as WithComponentProviders
+}
 
 // Which compositions provide each component service, as their pipes run (a registry from service
 // key to view name, kept for messages alone, covering at run time what the lint rule cannot
