@@ -25,7 +25,8 @@ import { serviceName } from "../key.ts"
 import { slashed } from "./paths.ts"
 
 const createRule = ESLintUtils.RuleCreator(
-  (name) => `https://github.com/react-runtime/monorepo/blob/master/packages/core/README.md#${name}`,
+  (name) =>
+    `https://github.com/react-runtime/react-runtime/blob/master/packages/core/README.md#${name}`,
 )
 
 /**

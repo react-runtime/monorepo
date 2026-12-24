@@ -16,13 +16,13 @@
   "author": "Don Verduyn (https://donverduyn.com)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/react-runtime/monorepo.git",
+    "url": "git+https://github.com/react-runtime/react-runtime.git",
     "directory": "packages/core"
   },
   "bugs": {
-    "url": "https://github.com/react-runtime/monorepo/issues"
+    "url": "https://github.com/react-runtime/react-runtime/issues"
   },
-  "homepage": "https://github.com/react-runtime/monorepo/tree/master/packages/core#readme",
+  "homepage": "https://github.com/react-runtime/react-runtime/tree/master/packages/core#readme",
   "type": "module",
   "exports": {
     ".": {
