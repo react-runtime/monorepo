@@ -48,12 +48,13 @@ export const readsInRequirements = (
   tree: DrawnTree,
   factories: ReadonlySet<string>,
 ): ((file: SourceFile) => Promise<ReadonlyArray<Finding>>) => {
-  const { checker, symbolOf, typeAt, typeOfSymbol } = tree
+  const { checker, fileNameOf, symbolOf, typeAt, typeOfSymbol } = tree
 
   /** The file a node's declaration is in, read off its handle, through an import's alias. */
   const declaredIn = async (node: Node): Promise<string | undefined> => {
     const symbol: TsSymbol | undefined = await symbolOf(node)
-    return (symbol?.valueDeclaration ?? symbol?.declarations[0])?.path
+    const handle = symbol?.valueDeclaration ?? symbol?.declarations[0]
+    return handle === undefined ? undefined : fileNameOf(handle.path)
   }
 
   /** Whether a key is Effect's own reference (Scope, Layer.CurrentMemoMap): no app's service. */

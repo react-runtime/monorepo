@@ -118,14 +118,16 @@ export const noBuildTimeCalls = (
   tree: DrawnTree,
   factories: ReadonlySet<string>,
 ): ((file: SourceFile) => Promise<ReadonlyArray<Finding>>) => {
-  const { symbolOf, localSymbolOf, nodeOf, typeAt } = tree
+  const { fileNameOf, symbolOf, localSymbolOf, nodeOf, typeAt } = tree
   const typeSymbols = MutableHashMap.empty<number, Promise<TsSymbol | undefined>>()
   const services = MutableHashMap.empty<number, Promise<boolean>>()
   const namedServices = MutableHashMap.empty<string, Promise<string | undefined>>()
 
   /** The file a symbol's declaration is in, read off its handle. */
-  const fileOf = (symbol: TsSymbol | undefined): string | undefined =>
-    (symbol?.valueDeclaration ?? symbol?.declarations[0])?.path
+  const fileOf = (symbol: TsSymbol | undefined): string | undefined => {
+    const handle = symbol?.valueDeclaration ?? symbol?.declarations[0]
+    return handle === undefined ? undefined : fileNameOf(handle.path)
+  }
 
   /** The name a factory's call calls, unless it is Effect's own (`Context.Service`). */
   const factoryName = async (expression: Expression): Promise<string | undefined> => {

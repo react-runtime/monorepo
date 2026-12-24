@@ -53,7 +53,8 @@ export const noRootServicesInPipes = (
 ): ((file: SourceFile) => Promise<ReadonlyArray<Finding>>) => {
   /** Whether a symbol is a class declared in a root service's file, read off its handle. */
   const declaredInRoot = (path: string | undefined): boolean =>
-    path !== undefined && singletons.some((pattern) => pattern.test(relativeTo(cwd, path)))
+    path !== undefined &&
+    singletons.some((pattern) => pattern.test(relativeTo(cwd, tree.fileNameOf(path))))
 
   return async (file) => {
     // A file calling no providers step has nothing to check.
