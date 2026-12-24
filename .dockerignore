@@ -1,4 +1,5 @@
-# Only what the image is built from.
+# Only what the dev container's image is built from. At the root, not beside the Dockerfile: Dev
+# Containers builds from a generated copy elsewhere, where a Dockerfile.dockerignore is not found.
 *
 !package.json
 !pnpm-lock.yaml

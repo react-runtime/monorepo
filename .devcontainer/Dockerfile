@@ -11,7 +11,7 @@ COPY .devcontainer/versions.env /opt/devcontainer/versions.env
 COPY .devcontainer/bin/install-agents.sh /opt/devcontainer/bin/install-agents.sh
 RUN PNPM_HOME=/opt/agents sh /opt/devcontainer/bin/install-agents.sh
 
-# The VS Code extensions and the plugins' relay, from their sources (Dockerfile.dockerignore lists
+# The VS Code extensions and the plugins' relay, from their sources (the root's .dockerignore lists
 # what is sent, so a change to the published packages' sources builds nothing again).
 FROM build AS local
 WORKDIR /src
