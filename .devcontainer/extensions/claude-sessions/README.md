@@ -26,6 +26,18 @@ open or the ids named; `claude-sessions.sh claim ID ...` claims those alone) on
 with the protocol code every local extension shares (common-mcp's `src/mcp.ts`,
 bundled into the extension).
 
+It also lets a Claude in another dev container hand work to a session here, one you watch:
+`open_session` opens an interactive Claude Code session in a new terminal of this window
+(`claude -n <name> <prompt>`, in the workspace folder or the `cwd` given), `send_to_session`
+pastes a message into its prompt and sends it, and `session_status` says whether it is busy,
+idle or waiting on a prompt, with the last thing it said, read from Claude Code's registry of
+running sessions (`~/.claude/sessions/`) and the session's transcript. The other Claude calls
+them over `docker exec <this container> curl http://127.0.0.1:8892/mcp`. The session is an
+ordinary one: it edits in place and asks its permission prompts in the terminal, where you answer
+them. `open_session` refuses where the session would spend API credits rather than the plan it is
+signed in with: an `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in VS Code's environment, or an
+`apiKeyHelper` in the user's or the folder's Claude settings.
+
 The extension runs in the dev container (`extensionKind: workspace`) and finds the
 script in the workspace folder that holds it; `claude` must be on the PATH of VS Code's
 server there.

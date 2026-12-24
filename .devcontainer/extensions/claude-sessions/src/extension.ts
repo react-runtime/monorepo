@@ -1,8 +1,21 @@
 import { execFile } from "node:child_process"
 import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
 import * as vscode from "vscode"
 import { ToolError, serve, type Tool } from "common-mcp"
 
+import {
+  creditRisk,
+  lastReply,
+  named,
+  parsed,
+  pasted,
+  projectFolder,
+  registered,
+  validName,
+  type Registered,
+} from "./delegate.ts"
 import { parseClaimed, terminalName, type Session } from "./sessions.ts"
 
 // The script that keeps the list of sessions left open (its SessionStart and SessionEnd
@@ -102,6 +115,167 @@ async function resumeTool(
   ].join("\n")
 }
 
+// ------------------------------------------------------------- delegated sessions
+// An interactive Claude Code session another window's Claude opens here, writes to and reads,
+// in a terminal of this window the user watches and answers (delegate.ts).
+
+/** Where Claude Code registers its running sessions, and keeps their transcripts. */
+const SESSIONS = path.join(os.homedir(), ".claude", "sessions")
+const PROJECTS = path.join(os.homedir(), ".claude", "projects")
+
+/** How long open_session waits for its session to register: Claude starting takes a few seconds. */
+const REGISTER_MS = 20_000
+/** The pause between a pasted message and the Enter that sends it. */
+const SEND_MS = 150
+
+const wait = async (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
+
+/** A file's text, undefined where it cannot be read. */
+const readText = (file: string): string | undefined => {
+  try {
+    return fs.readFileSync(file, "utf8")
+  } catch {
+    return undefined
+  }
+}
+
+/** Every session Claude Code has registered in this container. */
+const registrations = (): Array<Registered> =>
+  (fs.existsSync(SESSIONS) ? fs.readdirSync(SESSIONS) : [])
+    .filter((file) => file.endsWith(".json"))
+    .flatMap((file) => registered(readText(path.join(SESSIONS, file)) ?? "") ?? [])
+
+/** Whether process `pid` runs here: one this user may not signal runs too. */
+const alive = (pid: number): boolean => {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (error) {
+    return error instanceof Error && "code" in error && error.code === "EPERM"
+  }
+}
+
+/** The running session named `name` (started at `since` or later), the newest. */
+const runningNamed = (name: string, since = 0): Registered | undefined =>
+  named(
+    registrations().filter((session) => alive(session.pid)),
+    name,
+    since,
+  )
+
+/** The session named `name`, waited for until it registers or `until` (a time) passes. */
+const registeredBy = async (
+  name: string,
+  since: number,
+  until: number,
+): Promise<Registered | undefined> => {
+  const found = runningNamed(name, since)
+  if (found !== undefined || Date.now() >= until) return found
+  await wait(500)
+  return registeredBy(name, since, until)
+}
+
+/** The settings a session started here reads: the user's, and the folder's own. */
+const settingsFor = (cwd: string): Array<unknown> =>
+  [
+    path.join(os.homedir(), ".claude", "settings.json"),
+    path.join(cwd, ".claude", "settings.json"),
+    path.join(cwd, ".claude", "settings.local.json"),
+  ].map((file) => parsed(readText(file) ?? ""))
+
+/** A string argument of a tool call; a ToolError where it is missing or empty. */
+const stringArg = (args: Readonly<Record<string, unknown>>, key: string): string => {
+  const value = args[key]
+  if (typeof value !== "string" || value === "") throw new ToolError(`\`${key}\` is required.`)
+  return value
+}
+
+/** The terminal of this window named `name`, the newest. */
+const terminalNamed = (name: string): vscode.Terminal | undefined =>
+  vscode.window.terminals.findLast((terminal) => terminal.name === name)
+
+/** A session's transcript, "" while it has none. */
+const transcriptOf = async (session: Registered): Promise<string> => {
+  try {
+    return await fs.promises.readFile(
+      path.join(PROJECTS, projectFolder(session.cwd), `${session.sessionId}.jsonl`),
+      "utf8",
+    )
+  } catch {
+    return ""
+  }
+}
+
+/** How a session is doing, as session_status and open_session say it. */
+const statusText = async (name: string, session: Registered | undefined): Promise<string> => {
+  const terminal = terminalNamed(name) === undefined ? "closed" : "open"
+  if (session === undefined)
+    return `${name}: no running session of that name (its terminal is ${terminal}).`
+  const reply = lastReply(await transcriptOf(session))
+  return [
+    `${name}: ${session.status}, session ${session.sessionId}, in ${session.cwd}; its terminal is ${terminal}.`,
+    `Last reply: ${reply ?? "(none yet)"}`,
+  ].join("\n")
+}
+
+/**
+ * open_session: an interactive Claude in a new terminal of this window, named `name`, started on
+ * `prompt` in `cwd` (the workspace folder unset), as `claude -n <name> <prompt>` (no shell
+ * between, so the prompt may hold anything). Refused where it would spend API credits.
+ */
+async function openSession(
+  log: vscode.LogOutputChannel,
+  args: Readonly<Record<string, unknown>>,
+): Promise<string> {
+  const name = stringArg(args, "name")
+  if (!validName(name))
+    throw new ToolError(`\`name\` takes letters, digits, ".", "_" and "-" alone, 1 to 64: ${name}`)
+  const prompt = stringArg(args, "prompt")
+  const asked = typeof args.cwd === "string" && args.cwd !== "" ? args.cwd : undefined
+  const cwd = asked ?? vscode.workspace.workspaceFolders?.[0]?.uri.fsPath
+  if (cwd === undefined || !fs.existsSync(cwd))
+    throw new ToolError(`No folder to start in: ${cwd ?? "this window has no workspace folder"}.`)
+  if (terminalNamed(name) !== undefined || runningNamed(name) !== undefined)
+    throw new ToolError(`A session or terminal named ${name} is open already: pick another name.`)
+  const risk = creditRisk(process.env, settingsFor(cwd))
+  if (risk !== undefined) throw new ToolError(risk)
+  const since = Date.now()
+  log.info(`opening session ${name} in ${cwd}`)
+  const terminal = vscode.window.createTerminal({
+    name,
+    cwd,
+    shellPath: "claude",
+    shellArgs: ["-n", name, prompt],
+  })
+  terminal.show(true)
+  const session = await registeredBy(name, since, since + REGISTER_MS)
+  return session === undefined
+    ? `Opened terminal ${name} running claude in ${cwd}; its session has not registered yet (session_status says once it has).`
+    : `Opened terminal ${name}.\n${await statusText(name, session)}`
+}
+
+/** session_status: how the session named `name` is doing. */
+async function sessionStatus(args: Readonly<Record<string, unknown>>): Promise<string> {
+  const name = stringArg(args, "name")
+  return statusText(name, runningNamed(name))
+}
+
+/** send_to_session: `text` typed into the session's terminal as a paste, then sent. */
+async function sendToSession(args: Readonly<Record<string, unknown>>): Promise<string> {
+  const name = stringArg(args, "name"),
+    text = stringArg(args, "text")
+  const terminal = terminalNamed(name)
+  if (terminal === undefined)
+    throw new ToolError(`No terminal named ${name} in this window (open_session opens one).`)
+  terminal.sendText(pasted(text), false)
+  await wait(SEND_MS)
+  terminal.sendText("\r", false)
+  return `Sent to ${name}.`
+}
+
 function tools(log: vscode.LogOutputChannel): Array<Tool> {
   return [
     {
@@ -139,11 +313,80 @@ function tools(log: vscode.LogOutputChannel): Array<Tool> {
       },
       run: async (args) => resumeTool(log, args),
     },
+    {
+      name: "open_session",
+      description:
+        "Open an interactive Claude Code session in a new terminal of this VS Code window, named `name`, started on `prompt`, in `cwd` (the workspace folder when left out). The user sees it and answers its permission prompts there; it edits in place, as any session in a terminal does. Refused where it would spend API credits (an API key or token, or an apiKeyHelper). Answers its status once it has registered.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          name: {
+            type: "string",
+            description: "The session's and its terminal's name: letters, digits, ., _ and -.",
+          },
+          prompt: {
+            type: "string",
+            description: "Its first message: a brief that stands on its own.",
+          },
+          cwd: {
+            type: "string",
+            description: "The folder it starts in; the workspace folder when left out.",
+          },
+        },
+        required: ["name", "prompt"],
+        additionalProperties: false,
+      },
+      annotations: {
+        title: "Open a session",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
+      run: async (args) => openSession(log, args),
+    },
+    {
+      name: "send_to_session",
+      description:
+        "Send a message to a session open_session opened: `text` is pasted into its terminal's prompt and sent, as the user typing it would (queued while it works).",
+      inputSchema: {
+        type: "object",
+        properties: {
+          name: { type: "string", description: "The session's name, as open_session took it." },
+          text: { type: "string", description: "The message." },
+        },
+        required: ["name", "text"],
+        additionalProperties: false,
+      },
+      annotations: {
+        title: "Send to a session",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
+      run: sendToSession,
+    },
+    {
+      name: "session_status",
+      description:
+        "How a session named `name` is doing: busy, idle or waiting (on a prompt the user answers), its id and folder, whether its terminal is open, and the last thing it said, from Claude Code's registry of running sessions and the session's transcript.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          name: { type: "string", description: "The session's name." },
+        },
+        required: ["name"],
+        additionalProperties: false,
+      },
+      annotations: { title: "Session status", readOnlyHint: true, openWorldHint: false },
+      run: sessionStatus,
+    },
   ]
 }
 
 const INSTRUCTIONS =
-  "This project's Claude Code sessions: list them, and reopen the ones a container stop left open, each in a VS Code terminal. Needs the VS Code window connected."
+  "This project's Claude Code sessions: list them, reopen the ones a container stop left open, each in a VS Code terminal, and open one to delegate work to (open_session), write to it (send_to_session) and read how it is doing (session_status), in a terminal the user watches. Needs the VS Code window connected."
 
 /** The extension's version, as the package.json VS Code loaded it from names it. */
 function versionOf(context: vscode.ExtensionContext): string {
