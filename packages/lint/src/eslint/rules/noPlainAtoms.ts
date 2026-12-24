@@ -36,8 +36,7 @@ import {
 } from "@typescript-eslint/utils"
 
 const createRule = ESLintUtils.RuleCreator(
-  (name) =>
-    `https://github.com/react-runtime/react-runtime/blob/master/packages/core/README.md#${name}`,
+  (name) => `https://react-runtime.github.io/react-runtime/rules#${name}`,
 )
 
 /**

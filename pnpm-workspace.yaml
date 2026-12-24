@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - examples/*
+
+# VitePress builds on Vite 5, which runs esbuild's install script.
+allowBuilds:
+  esbuild: true
