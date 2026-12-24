@@ -1,48 +1,81 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/typescript-node
 {
-  "name": "Node.js & TypeScript",
-  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "dockerComposeFile": "compose.yml",
-  "service": "devcontainer",
+  // Built on your machine from this folder: Dockerfile makes the VS Code extensions (extensions/)
+  // and Claude Code's plugins (plugins/) from source. Nothing needs a login.
+  "name": "react-runtime",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    // Node as the root's versions.env has it, pnpm as package.json's packageManager; the node
+    // Feature below too.
+    "args": { "NODE_VERSION": "26.13.1", "PNPM_VERSION": "11.28.11" }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/node:2": { "version": "26.13.1", "pnpmVersion": "11.28.11" }
+  },
+  "remoteUser": "vscode",
+  "init": true,
   "workspaceFolder": "/workspaces/react-runtime",
-  // "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bullseye",
-
-  // Features to add to the dev container. More info: https://containers.dev/features.
-  // "features": {},
-
-  // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  // "forwardPorts": [],
-
-  // Use 'postCreateCommand' to run commands after the container is created.
-
-  "postCreateCommand": "pnpm install",
-
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/react-runtime,type=bind",
+  // Vitest's UI and its browser mode, published on this machine's loopback by Docker.
+  "runArgs": ["-p", "127.0.0.1:51204:51204", "-p", "127.0.0.1:63315:63315"],
+  "containerEnv": {
+    "DEVCONTAINER_WORKSPACE": "${containerWorkspaceFolder}",
+    // Claude Code stays at the image's version.
+    "DISABLE_AUTOUPDATER": "1",
+    // .claude.json inside the ~/.claude volume, not beside it.
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "remoteEnv": {
+    "EDITOR": "code",
+    // Last, the workspace's own commands (bin/workspace-bin.sh), so they shadow nothing.
+    "PATH": "/opt/agents/bin:/home/vscode/.local/share/pnpm/bin:${containerEnv:PATH}:/home/vscode/.local/share/workspace-bin"
+  },
+  // Logins, settings and caches, kept across rebuilds in the project's own volumes.
+  "mounts": [
+    "source=${localWorkspaceFolderBasename}-claude,target=/home/vscode/.claude,type=volume",
+    "source=${localWorkspaceFolderBasename}-gh,target=/home/vscode/.config/gh,type=volume",
+    "source=${localWorkspaceFolderBasename}-pnpm-store,target=/home/vscode/.local/share/pnpm/store,type=volume",
+    "source=${localWorkspaceFolderBasename}-node-modules,target=/workspaces/react-runtime/node_modules,type=volume"
+  ],
+  "postCreateCommand": "bash /opt/devcontainer/bin/setup.sh",
+  "waitFor": "postCreateCommand",
   // In a terminal as a window attaches: names a public package npm does not have yet, which CI
   // cannot publish until a maintainer runs `pnpm run npm:setup`. Silent otherwise; needs no login.
   "postAttachCommand": "node scripts/npm-setup.mts --status || true",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
-    "ghcr.io/devcontainers/features/node:1": {}
+  "portsAttributes": {
+    "8890-8893": {
+      "label": "Local extensions' servers (MCP; eslint-link's ESLint sessions on 8893)",
+      "onAutoForward": "ignore"
+    }
   },
   "customizations": {
     "vscode": {
       "extensions": [
+        "/opt/devcontainer/extensions/startup-pages.vsix",
+        "/opt/devcontainer/extensions/claude-sessions.vsix",
+        "/opt/devcontainer/extensions/workspace-scripts.vsix",
+        "/opt/devcontainer/extensions/late-start.vsix",
+        "/opt/devcontainer/extensions/claude-link.vsix",
+        "/opt/devcontainer/extensions/eslint-link.vsix",
+        "dbaeumer.vscode-eslint",
+        "oxc.oxc-vscode",
+        "esbenp.prettier-vscode",
+        "typescriptteam.native-preview",
         "vitest.explorer",
         "dakara.dakara-foldplus",
         "Gruntfuggly.todo-tree",
         "YoavBls.pretty-ts-errors",
         "Orta.vscode-twoslash-queries",
         "effectful-tech.effect-vscode"
-      ]
+      ],
+      "settings": {
+        // TypeScript 7, the build `tsc` runs (common-tsconfig's bin/editor.mts links it). Here, at
+        // machine level: the extension takes a workspace's own only once picked by hand.
+        "js/ts.experimental.useTsgo": true,
+        "js/ts.tsdk.path": "node_modules/.typescript7"
+      }
     }
-  },
-  "remoteEnv": {
-    "EDITOR": "code"
   }
-  // Configure tool-specific properties.
-  // "customizations": {},
-
-  // Uncomment to connect as root pinstead. More info: https://aka.ms/dev-containers-non-root.
-  // "remoteUser": "root"
 }

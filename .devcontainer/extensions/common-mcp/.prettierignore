@@ -1,0 +1,2 @@
+# ESLint writes its bulk suppressions as it prunes them (the state rule's baseline).
+eslint-suppressions.json

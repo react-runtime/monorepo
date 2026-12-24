@@ -1,0 +1,53 @@
+{
+  "name": "eslint-link",
+  "publisher": "local",
+  "private": true,
+  "version": "0.4.1",
+  "displayName": "ESLint Link",
+  "description": "The editor's host for rules on TypeScript 7 (the rule sets each package's analyze.config.ts names, judged by @react-runtime/common-eslint-config/analysis), reported through the TypeScript 7 language server the editor runs (Effect's build)",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0",
+    "node": ">=24.22"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "type": "module",
+  "imports": {
+    "#/package.json": "./package.json",
+    "#/*": "./src/*.ts"
+  },
+  "main": "./dist/extension.cjs",
+  "files": [
+    "dist/extension.cjs",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "tsc -b && rolldown -c",
+    "typecheck": ". ../../../scripts/gentle.sh && tsc -b",
+    "lint": ". ../../../scripts/gentle.sh && oxlint && eslint . --max-warnings 0 && workspace-analyze",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path ../../../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../../../.prettierignore",
+    "check": ". ../../../scripts/gentle.sh && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
+    "package": "pnpm run build && npx --yes @vscode/vsce@4.0.0 package --no-dependencies --allow-missing-repository --out eslint-link.vsix",
+    "test": ". ../../../scripts/gentle.sh && node --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/vscode": "~1.74.0",
+    "@typescript/native": "npm:typescript@~7.1.2",
+    "effect": "^4.1.5",
+    "rolldown": "^1.2.19",
+    "@react-runtime/common-eslint-config": "workspace:*",
+    "@react-runtime/common-tsconfig": "workspace:*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  // A local VS Code extension: TypeScript Node runs as written (its tests, build.ts, its ESLint
+  // config) and its sources, which Rolldown bundles for VS Code's extension host, whose own Node
+  // (24) sets the language and library, with the vscode module's types. A project names its own
+  // `include`, which TypeScript reads against the file that sets it.
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./node.json",
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "types": ["node", "vscode"],
+    "resolveJsonModule": true
+  }
+}

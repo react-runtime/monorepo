@@ -1,0 +1,17 @@
+{
+  // A local VS Code extension's settings, the workspace's: its sources, which Rolldown bundles for
+  // VS Code's extension host, and what Node runs as written.
+  "extends": "@react-runtime/common-tsconfig/vscode-extension.json",
+  "compilerOptions": {
+    // The workspace's packages read from their sources, as Rolldown bundles them.
+    "customConditions": ["workspace-source"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo"
+  },
+  "include": [
+    "src",
+    "rolldown.config.ts",
+    "eslint.config.ts",
+    "oxlint.config.ts",
+    "analyze.config.ts"
+  ]
+}

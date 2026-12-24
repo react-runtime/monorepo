@@ -2,6 +2,9 @@
 packages:
   - packages/*
   - examples/*
+  # The dev container's VS Code extensions and Claude Code plugins, private to this repository.
+  - .devcontainer/extensions/*
+  - .devcontainer/plugins/*
 
 # VitePress builds on Vite 5, which runs esbuild's install script.
 allowBuilds:

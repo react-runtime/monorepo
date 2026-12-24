@@ -1,0 +1,24 @@
+{
+  "name": "devcontainer",
+  "owner": {
+    "name": "react-runtime"
+  },
+  "plugins": [
+    {
+      "name": "dev-container",
+      "source": "./dev-container",
+      "description": "The dev container's MCP servers and hooks"
+    },
+    {
+      "name": "relay-claude-typescript",
+      "source": "./relay-claude-typescript",
+      "description": "TypeScript and JavaScript for Claude Code through the VS Code window's claude-link"
+    },
+    {
+      "name": "relay-claude-vscode",
+      "source": "./relay-claude-vscode",
+      "description": "GraphQL, CSS, JSON, Markdown and HTML for Claude Code through the VS Code window's claude-link, one relay for them all"
+    }
+  ],
+  "description": "The dev container's Claude Code plugins, held by its image in /opt/devcontainer/plugins"
+}

@@ -1,0 +1,5 @@
+# ESLint writes its bulk suppressions as it prunes them (the state rule's baseline).
+eslint-suppressions.json
+# The bundle `rolldown -c` writes, the .vsix's one script: git ignores it by the root's .gitignore,
+# which Prettier does not read from here.
+dist/

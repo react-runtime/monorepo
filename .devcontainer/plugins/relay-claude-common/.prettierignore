@@ -1,0 +1,3 @@
+# The bundle `pnpm run build` writes (rolldown.config.ts), which the relay-claude plugins run: git
+# ignores it by the root's .gitignore, which Prettier does not read from here.
+dist/

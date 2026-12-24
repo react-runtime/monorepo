@@ -1,0 +1,36 @@
+{
+  "name": "relay-claude-common",
+  "private": true,
+  "type": "module",
+  "description": "The relay Claude Code's language servers run, for the relay-claude plugins beside this package (relay-claude-typescript, relay-claude-vscode for GraphQL, CSS, JSON, Markdown and HTML): relay.ts turning what the VS Code window's claude-link answers (its /link) into the protocol Claude Code speaks and the errors it pushes, TypeScript 7 of its own for TypeScript while no window answers. A package of the workspace for its tests alone, which turbo's check and CI's run.",
+  "engines": {
+    "node": ">=26.13"
+  },
+  "imports": {
+    "#/*": "./*.ts"
+  },
+  "scripts": {
+    "build": "rolldown -c",
+    "lint": ". ../../../scripts/gentle.sh && oxlint && eslint . --max-warnings 0 && workspace-analyze",
+    "lint:fix": "eslint . --fix",
+    "typecheck": ". ../../../scripts/gentle.sh && tsc -b",
+    "format": "prettier --write . --ignore-path ../../../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../../../.prettierignore",
+    "test": ". ../../../scripts/gentle.sh && node --conditions=workspace-source --test --test-concurrency=1 test/*.test.ts",
+    "check": ". ../../../scripts/gentle.sh && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
+    "e2e": "pnpm run build && node --conditions=workspace-source e2e/claude.ts"
+  },
+  "dependencies": {
+    "@typescript/native": "npm:typescript@~7.1.2",
+    "effect": "^4.1.5",
+    "@react-runtime/common-eslint-config": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "^0.79.0",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "rolldown": "^1.3.4",
+    "@react-runtime/common-tsconfig": "workspace:*",
+    "ws": "^8.23.1"
+  }
+}
